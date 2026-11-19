@@ -1,0 +1,22 @@
+
+    
+    
+
+with all_values as (
+
+    select
+        target_segment as value_field,
+        count(*) as n_records
+
+    from `retailflow_dev`.`analytics`.`stg_marketing_campaigns`
+    group by target_segment
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'Regular','All','Budget','Premium','New'
+)
+
+

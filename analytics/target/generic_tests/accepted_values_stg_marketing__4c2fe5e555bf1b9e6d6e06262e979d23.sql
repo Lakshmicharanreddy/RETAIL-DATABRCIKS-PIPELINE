@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="campaign_type", model=get_where_subquery(ref('stg_marketing_campaigns')), values=["Loyalty Program","New Product Launch","Seasonal Sale","Festival Special","Flash Sale","Retargeting","Clearance Sale","Brand Awareness"]) }}

@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="channel", model=get_where_subquery(ref('stg_marketing_campaigns')), values=["Referral","Paid Search","Email Marketing","Influencer Marketing","Social Media - Instagram","Affiliate","SMS Marketing","Social Media - Facebook","Direct/App","Organic Search"]) }}

@@ -1,0 +1,1 @@
+{{ test_not_null(column_name="campaign_type", model=get_where_subquery(ref('stg_marketing_campaigns'))) }}

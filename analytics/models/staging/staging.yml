@@ -1,0 +1,601 @@
+
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: >
+      Staging model for customer data. Standardizes string fields by trimming
+      leading and trailing whitespace while preserving source values, data types,
+      and NULLs where appropriate.
+
+    columns:
+      - name: customer_id
+        description: Unique identifier assigned to each customer.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_signup_date
+        description: Date on which the customer registered.
+
+      - name: gender
+        description: Gender recorded for the customer, standardized by trimming whitespace.
+
+      - name: age
+        description: Customer age recorded in the source data. May be NULL.
+
+      - name: age_group
+        description: Age category assigned to the customer.
+
+      - name: state
+        description: State associated with the customer's location.
+
+      - name: city
+        description: City associated with the customer's location.
+
+      - name: pincode_prefix
+        description: Numeric prefix of the customer's postal PIN code.
+
+      - name: customer_segment
+        description: Business segment assigned to the customer.
+
+      - name: preferred_device
+        description: Customer's preferred device for shopping or interacting with the business. May be NULL.
+
+      - name: preferred_payment_method
+        description: Customer's preferred payment method.
+
+      - name: acquisition_channel
+        description: Channel through which the customer was acquired.
+
+      - name: total_orders
+        description: Total number of orders placed by the customer.
+
+      - name: total_spend
+        description: Cumulative spending recorded for the customer.
+
+      - name: last_order_date
+        description: Date of the customer's most recent order. NULL for customers who have never purchased.
+
+      - name: average_order_value
+        description: Average monetary value of orders recorded for the customer.
+
+      - name: customer_status
+        description: Current purchasing status of the customer, such as Never Purchased.
+
+      - name: loyalty_tier
+        description: Loyalty classification assigned to the customer.
+
+
+  - name: stg_orders
+    description: >
+      Staging model for retail orders. Standardizes text fields by trimming
+      leading and trailing whitespace while retaining source attributes,
+      original data types, and NULL values.
+
+    columns:
+      - name: order_id
+        description: Unique identifier assigned to each order.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Identifier of the customer who placed the order.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: order_date
+        description: Date on which the order was placed.
+
+      - name: order_time
+        description: Time at which the order was placed.
+
+      - name: order_status
+        description: Current status of the order.
+
+      - name: shipping_method
+        description: Shipping method associated with the order.
+
+      - name: delivery_city
+        description: City associated with the order delivery address.
+
+      - name: delivery_state
+        description: State associated with the order delivery address.
+
+      - name: coupon_code
+        description: Coupon code associated with the order, if available.
+
+      - name: discount_percentage
+        description: Discount percentage applied to the order.
+
+      - name: marketing_channel
+        description: Marketing channel associated with the order.
+
+      - name: subtotal
+        description: Order subtotal before additional charges and final adjustments.
+
+      - name: shipping_fee
+        description: Shipping fee charged for the order.
+
+      - name: tax_amount
+        description: Tax amount associated with the order.
+
+      - name: final_amount
+        description: Final order amount recorded in the source data.
+
+      - name: campaign_id
+        description: Identifier of the marketing campaign associated with the order, if available.
+
+
+  
+  - name: stg_order_items
+    description: >
+      Staging model for retail order item data. Preserves the original
+      order item attributes, data types, and values without applying
+      unnecessary transformations. Each row represents an individual
+      product line item within an order.
+
+    columns:
+      - name: order_item_id
+        description: Unique identifier assigned to each order line item.
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Identifier of the order to which the product line item belongs.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: product_id
+        description: Identifier of the product associated with the order line item.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: quantity
+        description: Number of units of the product purchased in the order line item.
+
+      - name: unit_price
+        description: Price per unit of the product.
+
+      - name: discount_percentage
+        description: Discount percentage applied to the product line item.
+
+      - name: item_revenue
+        description: Revenue generated by the individual order line item.
+
+      - name: item_cost
+        description: Cost associated with the products in the order line item.
+
+      - name: profit
+        description: Profit recorded for the individual order line item.
+
+  
+  - name: stg_products
+    description: >
+      Staging model for retail product data. Preserves product attributes,
+      pricing information, customer rating metrics, inventory quantities,
+      launch dates, and return rate baselines from the raw source.
+
+    columns:
+      - name: product_id
+        description: Unique identifier assigned to each product.
+        tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: Name of the product.
+
+      - name: category
+        description: Main category to which the product belongs.
+
+      - name: subcategory
+        description: Subcategory assigned to the product.
+
+      - name: brand
+        description: Brand associated with the product.
+
+      - name: price
+        description: Selling price of the product.
+
+      - name: cost_price
+        description: Cost price recorded for the product.
+
+      - name: discount_range
+        description: Discount range associated with the product.
+
+      - name: rating_average
+        description: Average customer rating of the product. May be NULL.
+
+      - name: rating_count
+        description: Number of customer ratings recorded for the product.
+
+      - name: stock_quantity
+        description: Current stock quantity recorded for the product.
+
+      - name: product_launch_date
+        description: Date on which the product was launched.
+
+      - name: product_type
+        description: Type classification assigned to the product.
+
+      - name: return_rate_baseline
+        description: Baseline return rate recorded for the product.
+
+
+
+
+  
+  - name: stg_payments
+    description: >
+      Staging model for retail payment data. Standardizes payment method
+      and payment status by trimming leading and trailing whitespace
+      while preserving original payment attributes, data types,
+      and monetary values. Each row represents one payment transaction
+      associated with an order.
+
+    columns:
+      - name: payment_id
+        description: Unique identifier assigned to each payment transaction.
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Identifier of the order associated with the payment.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: payment_date
+        description: Date on which the payment transaction was recorded.
+
+      - name: payment_method
+        description: Payment method used for the transaction, standardized by trimming whitespace.
+
+      - name: payment_status
+        description: Current status of the payment transaction, such as Success, Refunded, Failed, Not Charged, or Pending.
+
+      - name: amount_paid
+        description: Amount recorded as paid for the transaction.
+
+      - name: transaction_fee
+        description: Transaction fee associated with the payment.
+
+      - name: refund_amount
+        description: Amount refunded against the payment transaction.
+
+
+  - name: stg_shipments
+    description: >
+        Staging model for retail shipment data.
+        standardizes text fields, preserves source
+        delivery information and calculates delivery days.
+
+    columns:
+    - name: shipment_id
+      description: Unique identifier for each shipment.
+      tests:
+        - unique
+        - not_null
+
+    - name: order_id
+      description: Identifier of the associated order.
+      tests:
+        - not_null
+        - relationships:
+            arguments:
+              to: ref('stg_orders')
+              field: order_id
+
+    - name: warehouse_city
+      description: City where the shipment originates.
+
+    - name: delivery_city
+      description: Destination city for the shipment.
+
+    - name: shipping_method
+      description: Shipping method used to deliver the order.
+
+    - name: dispatch_date
+      description: Date when the shipment was dispatched.
+
+    - name: expected_delivery_date
+      description: Expected date of delivery to the customer.
+
+    - name: actual_delivery_date
+      description: Actual date when the shipment was delivered. May be NULL for undelivered or cancelled shipments.
+
+    - name: delivery_days
+      description: Calculated calendar days between dispatch and actual delivery.
+
+    - name: delivery_status
+      description: Current status of the shipment.
+
+    - name: delayed_flag
+      description: Indicates whether the shipment is classified as delayed.
+
+
+
+
+  
+  - name: stg_customer_reviews
+    description: >
+      Staging model for customer review data. Standardizes
+      review sentiment by trimming leading and trailing
+      whitespace while preserving source attributes,
+      data types and NULL values.
+
+    columns:
+      - name: review_id
+        description: Unique identifier assigned to each customer review.
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Identifier of the order associated with the review.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: customer_id
+        description: Identifier of the customer who submitted the review.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: product_id
+        description: Identifier of the product being reviewed.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: review_date
+        description: Date on which the customer submitted the review.
+        tests:
+          - not_null
+
+      - name: rating
+        description: Numerical rating assigned by the customer to the product, ranging from 1 to 5.
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+
+      - name: review_sentiment
+        description: Sentiment classification associated with the review. May be NULL when sentiment information is unavailable.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Positive', 'Neutral', 'Negative']
+
+      - name: verified_purchase
+        description: Boolean indicator specifying whether the review is associated with a verified purchase.
+
+
+
+
+  
+  - name: stg_returns
+    description: >
+      Staging model for retail return data. Standardizes
+      return reasons and return statuses by trimming
+      leading and trailing whitespace while preserving
+      source attributes, data types and monetary values.
+
+    columns:
+      - name: return_id
+        description: Unique identifier assigned to each return record.
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Identifier of the order associated with the return.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: customer_id
+        description: Identifier of the customer associated with the return.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: product_id
+        description: Identifier of the product associated with the return.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: return_date
+        description: Date on which the product return was recorded.
+        tests:
+          - not_null
+
+      - name: return_reason
+        description: Reason provided for returning the product.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Changed mind
+                  - Product damaged
+                  - Wrong product
+                  - Quality issue
+                  - Late delivery
+                  - Size issue
+                  - Product not as expected
+                  - Other
+
+      - name: refund_amount
+        description: Monetary amount associated with the product return.
+        tests:
+          - not_null
+
+      - name: return_status
+        description: Current processing status of the product return.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Refund Completed
+                  - Pending
+                  - Approved
+                  - Rejected
+
+
+
+  
+  - name: stg_marketing_campaigns
+    description: >
+      Staging model for retail marketing campaign data.
+      Standardizes textual attributes by trimming leading
+      and trailing whitespace while preserving campaign
+      metrics, dates, financial values and source attributes.
+
+    columns:
+      - name: campaign_id
+        description: Unique identifier assigned to each marketing campaign.
+        tests:
+          - unique
+          - not_null
+
+      - name: campaign_name
+        description: Name or descriptive title of the marketing campaign.
+        tests:
+          - not_null
+
+      - name: channel
+        description: Marketing channel through which the campaign is conducted.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Referral
+                  - Paid Search
+                  - Email Marketing
+                  - Influencer Marketing
+                  - Social Media - Instagram
+                  - Affiliate
+                  - SMS Marketing
+                  - Social Media - Facebook
+                  - Direct/App
+                  - Organic Search
+
+      - name: campaign_start_date
+        description: Date on which the marketing campaign begins.
+        tests:
+          - not_null
+
+      - name: campaign_end_date
+        description: Date on which the marketing campaign ends.
+        tests:
+          - not_null
+
+      - name: campaign_type
+        description: Classification of the marketing campaign.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Loyalty Program
+                  - New Product Launch
+                  - Seasonal Sale
+                  - Festival Special
+                  - Flash Sale
+                  - Retargeting
+                  - Clearance Sale
+                  - Brand Awareness
+
+      - name: target_segment
+        description: Customer segment targeted by the marketing campaign.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Regular
+                  - All
+                  - Budget
+                  - Premium
+                  - New
+
+      - name: discount_percentage
+        description: Discount percentage offered as part of the campaign.
+        tests:
+          - not_null
+
+      - name: conversions
+        description: Number of conversions attributed to the marketing campaign.
+        tests:
+          - not_null
+
+      - name: revenue_generated
+        description: Revenue generated by the marketing campaign.
+        tests:
+          - not_null
+
+      - name: impressions
+        description: Total number of times campaign advertisements were displayed.
+        tests:
+          - not_null
+
+      - name: clicks
+        description: Total number of clicks generated by the campaign.
+        tests:
+          - not_null
+
+      - name: campaign_cost
+        description: Total expenditure associated with the marketing campaign.
+        tests:
+          - not_null
+
+      - name: roi
+        description: Return on investment associated with the campaign. Negative values are permitted when campaign costs exceed generated revenue.
+        tests:
+          - not_null
+
+
+

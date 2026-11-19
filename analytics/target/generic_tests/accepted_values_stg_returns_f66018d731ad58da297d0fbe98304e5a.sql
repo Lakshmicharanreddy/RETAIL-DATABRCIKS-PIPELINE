@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="return_status", model=get_where_subquery(ref('stg_returns')), values=["Refund Completed","Pending","Approved","Rejected"]) }}

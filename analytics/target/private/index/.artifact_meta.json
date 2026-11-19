@@ -1,0 +1,21 @@
+{
+  "target_dir": "C:\\Users\\nagir\\retail-databricks-pipeline\\analytics\\target",
+  "fingerprints": {
+    "run_results.json": {
+      "size": 404,
+      "modified_secs": 1795105397
+    },
+    "manifest.json": {
+      "size": 1083205,
+      "modified_secs": 1795105397
+    },
+    "semantic_manifest.json": {
+      "size": 234,
+      "modified_secs": 1795105382
+    }
+  },
+  "write_source": "DirectWrite",
+  "context_dir": null,
+  "context_fingerprints": {},
+  "source_identity": null
+}

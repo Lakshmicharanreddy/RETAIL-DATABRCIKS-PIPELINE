@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="return_reason", model=get_where_subquery(ref('stg_returns')), values=["Changed mind","Product damaged","Wrong product","Quality issue","Late delivery","Size issue","Product not as expected","Other"]) }}

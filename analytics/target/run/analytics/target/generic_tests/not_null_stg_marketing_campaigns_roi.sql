@@ -1,0 +1,25 @@
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select roi
+from `retailflow_dev`.`analytics`.`stg_marketing_campaigns`
+where roi is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test

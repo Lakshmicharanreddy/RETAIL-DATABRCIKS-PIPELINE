@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="target_segment", model=get_where_subquery(ref('stg_marketing_campaigns')), values=["Regular","All","Budget","Premium","New"]) }}

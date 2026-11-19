@@ -1,0 +1,21 @@
+[project]
+name = "retail-databricks-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Lakshmi Charan Reddy", email = "nagireddylakshmicharan@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "databricks-sdk>=0.167.0",
+    "dbt>=2.0.12",
+    "pandas>=3.1.1",
+]
+
+[project.scripts]
+retail-databricks-pipeline = "retail_databricks_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"

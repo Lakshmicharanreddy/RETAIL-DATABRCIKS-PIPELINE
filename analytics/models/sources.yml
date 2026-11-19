@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: retailflow_raw
+    description: "Raw retail data ingested from the Unity Catalog Volume."
+    database: retailflow_dev
+    schema: raw
+
+    tables:
+      - name: customers
+        description: "Raw customer records."
+
+      - name: orders
+        description: "Raw customer order records."
+
+      - name: order_items
+        description: "Individual products and quantities within orders."
+
+      - name: products
+        description: "Raw product catalogue."
+
+      - name: payments
+        description: "Customer payment transactions."
+
+      - name: shipments
+        description: "Order shipment and delivery records."
+
+      - name: returns
+        description: "Customer product return records."
+
+      - name: customer_reviews
+        description: "Customer product reviews."
+
+      - name: marketing_campaigns
+        description: "Marketing campaign performance records."

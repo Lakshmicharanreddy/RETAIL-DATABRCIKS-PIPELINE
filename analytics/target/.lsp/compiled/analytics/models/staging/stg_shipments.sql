@@ -1,0 +1,17 @@
+
+--SHIPMENTS STAGING MODEL
+
+SELECT 
+      shipment_id,
+      order_id,
+      TRIM(warehouse_city) AS warehouse_city,
+      TRIM(delivery_city) AS delivery_city,
+      TRIM(shipping_method) AS shipping_method,
+      dispatch_date,
+      expected_delivery_date,
+      actual_delivery_date,
+      DATEDIFF(actual_delivery_date, dispatch_date) AS delivery_days,
+      delivery_status,
+      delayed_flag
+      
+FROM `retailflow_dev`.`raw`.`shipments`;

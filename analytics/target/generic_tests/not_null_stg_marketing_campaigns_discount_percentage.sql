@@ -1,0 +1,1 @@
+{{ test_not_null(column_name="discount_percentage", model=get_where_subquery(ref('stg_marketing_campaigns'))) }}

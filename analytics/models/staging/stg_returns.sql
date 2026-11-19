@@ -1,0 +1,14 @@
+
+-- RETURNS STAGING MODEL
+
+SELECT
+    return_id,
+    order_id,
+    customer_id,
+    product_id,
+    return_date,
+    TRIM(return_reason) AS return_reason,
+    refund_amount,
+    TRIM(return_status) AS return_status
+
+FROM {{ source('retailflow_raw', 'returns') }};
