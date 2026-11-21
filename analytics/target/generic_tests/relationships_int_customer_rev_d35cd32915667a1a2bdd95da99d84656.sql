@@ -1,0 +1,1 @@
+{{ test_relationships(column_name="product_id", field="product_id", model=get_where_subquery(ref('int_customer_reviews_enriched')), to=ref('stg_products')) }}

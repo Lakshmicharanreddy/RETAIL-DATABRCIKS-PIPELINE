@@ -16,5 +16,6 @@ SELECT
     rating,
     TRIM(review_sentiment) AS review_sentiment,
     verified_purchase
+    
 FROM `retailflow_dev`.`raw`.`customer_reviews`
   )

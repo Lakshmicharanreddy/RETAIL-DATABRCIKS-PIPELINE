@@ -1,0 +1,1 @@
+{{ test_relationships(column_name="order_id", field="order_id", model=get_where_subquery(ref('int_order_returns_enriched')), to=ref('stg_orders')) }}

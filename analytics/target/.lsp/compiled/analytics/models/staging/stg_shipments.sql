@@ -14,4 +14,4 @@ SELECT
       delivery_status,
       delayed_flag
       
-FROM `retailflow_dev`.`raw`.`shipments`;
+FROM `retailflow_dev`.`raw`.`shipments`

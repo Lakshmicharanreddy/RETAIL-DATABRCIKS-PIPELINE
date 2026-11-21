@@ -9,8 +9,8 @@
         },
         "stop": {
           "line": 1,
-          "col": 91,
-          "index": 90
+          "col": 87,
+          "index": 86
         }
       },
       "expanded_span": {
@@ -22,7 +22,7 @@
         "stop": {
           "line": 15,
           "col": 1,
-          "index": 198
+          "index": 190
         }
       }
     }

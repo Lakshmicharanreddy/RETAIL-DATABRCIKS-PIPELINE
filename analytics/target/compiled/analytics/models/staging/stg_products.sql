@@ -18,4 +18,4 @@ SELECT
     product_type,
     return_rate_baseline
 
-FROM `retailflow_dev`.`raw`.`products`
+FROM `retailflow_dev`.`raw`.`products`;

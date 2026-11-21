@@ -1,0 +1,619 @@
+version: 2
+
+models:
+  - name: int_order_items_enriched
+    description: >
+      Enriched order-item-level dataset combining order item,
+      order, and product information. The model maintains one
+      row per order item and provides customer, order, product,
+      pricing, discount, and profitability context.
+
+    columns:
+
+      # Item identifiers
+      - name: order_item_id
+        description: Unique identifier for each order item.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Identifier of the order associated with the order item.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: product_id
+        description: Identifier of the product associated with the order item.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      # Customer context
+      - name: customer_id
+        description: Identifier of the customer who placed the order.
+
+      # Order context
+      - name: order_date
+        description: Date on which the order was placed.
+
+      - name: order_time
+        description: Time at which the order was placed.
+
+      - name: order_status
+        description: Current status of the order.
+
+      - name: shipping_method
+        description: Shipping method selected for the order.
+
+      - name: delivery_city
+        description: Destination city associated with the order.
+
+      - name: delivery_state
+        description: Destination state associated with the order.
+
+      - name: coupon_code
+        description: Coupon code applied at the order level, if available.
+
+      - name: marketing_channel
+        description: Marketing channel associated with the order.
+
+      - name: campaign_id
+        description: Marketing campaign identifier associated with the order, if available.
+
+      # Item-level measures
+      - name: quantity
+        description: Number of units of the product in the order item.
+
+      - name: unit_price
+        description: Transaction unit price recorded for the order item.
+
+      - name: item_discount_percentage
+        description: Discount percentage recorded at the individual order-item level.
+
+      - name: item_revenue
+        description: Revenue recorded for the individual order item.
+
+      - name: item_cost
+        description: Cost recorded for the individual order item.
+
+      - name: profit
+        description: Profit recorded for the individual order item.
+
+      # Order-level discount context
+      - name: order_discount_percentage
+        description: Discount percentage recorded at the overall order level.
+
+      # Product attributes
+      - name: product_name
+        description: Name of the product.
+
+      - name: category
+        description: Main category to which the product belongs.
+
+      - name: subcategory
+        description: Subcategory to which the product belongs.
+
+      - name: brand
+        description: Brand associated with the product.
+
+      - name: product_list_price
+        description: Catalog price of the product.
+
+      - name: product_cost_price
+        description: Catalog cost price of the product.
+
+      - name: discount_range
+        description: Discount range associated with the product.
+
+      - name: rating_average
+        description: Average customer rating recorded for the product.
+
+      - name: rating_count
+        description: Number of ratings recorded for the product.
+
+      - name: stock_quantity
+        description: Recorded stock quantity of the product.
+
+      - name: product_launch_date
+        description: Date on which the product was launched.
+
+      - name: product_type
+        description: Type classification of the product.
+
+      - name: return_rate_baseline
+        description: Baseline return rate associated with the product.
+
+  - name: int_orders_enriched
+    description: >
+      Order-level enriched dataset combining order, customer, payment,
+      shipment, and marketing campaign information. Maintains one row
+      per order_id and provides financial, customer, logistics,
+      payment, and campaign descriptive context.
+
+    columns:
+
+      # Order Core Keys & Dates
+      - name: order_id
+        description: Unique identifier for each order.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Identifier of the customer who placed the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: campaign_id
+        description: Marketing campaign identifier associated with the order, if available.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_marketing_campaigns')
+                field: campaign_id
+
+      - name: order_date
+        description: Date on which the order was placed.
+
+      - name: order_time
+        description: Time at which the order was placed.
+
+      - name: order_status
+        description: Current status of the order.
+
+      # Order Logistics & Financials
+      - name: shipping_method
+        description: Shipping method selected for the order.
+
+      - name: delivery_city
+        description: Destination city recorded in the order.
+
+      - name: delivery_state
+        description: Destination state recorded in the order.
+
+      - name: coupon_code
+        description: Coupon code applied to the order, if available.
+
+      - name: order_discount_percentage
+        description: Discount percentage recorded at the order level.
+
+      - name: marketing_channel
+        description: Marketing channel associated with the order.
+
+      - name: subtotal
+        description: Order subtotal before shipping fees and taxes.
+
+      - name: shipping_fee
+        description: Shipping fee charged for the order.
+
+      - name: tax_amount
+        description: Tax amount associated with the order.
+
+      - name: final_amount
+        description: Final amount recorded for the order.
+
+      # Customer Context
+      - name: customer_signup_date
+        description: Date on which the customer registered.
+
+      - name: customer_gender
+        description: Gender attribute recorded for the customer.
+
+      - name: customer_age
+        description: Age recorded for the customer.
+
+      - name: customer_age_group
+        description: Age group classification of the customer.
+
+      - name: customer_state
+        description: State associated with the customer's profile.
+
+      - name: customer_city
+        description: City associated with the customer's profile.
+
+      - name: customer_pincode_prefix
+        description: Postal code prefix associated with the customer's profile.
+
+      - name: customer_segment
+        description: Customer segment classification.
+
+      - name: preferred_device
+        description: Device preferred by the customer.
+
+      - name: preferred_payment_method
+        description: Payment method preferred by the customer.
+
+      - name: acquisition_channel
+        description: Channel through which the customer was acquired.
+
+      - name: customer_lifetime_orders
+        description: Total order count recorded in the customer profile. Non-additive customer-level attribute.
+
+      - name: customer_lifetime_spend
+        description: Total spend recorded in the customer profile. Non-additive customer-level attribute.
+
+      - name: customer_last_order_date
+        description: Most recent order date recorded in the customer profile.
+
+      - name: customer_avg_order_value
+        description: Average order value recorded in the customer profile.
+
+      - name: customer_status
+        description: Current status recorded in the customer profile.
+
+      - name: loyalty_tier
+        description: Loyalty tier assigned to the customer.
+
+      # Payment Context
+      - name: payment_id
+        description: Unique identifier of the payment record associated with the order.
+        data_tests:
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_payments')
+                field: payment_id
+
+      - name: payment_date
+        description: Date on which the payment record was created or recorded.
+
+      - name: payment_method
+        description: Payment method used for the transaction.
+
+      - name: payment_status
+        description: Status of the payment transaction.
+
+      - name: amount_paid
+        description: Amount recorded as paid in the payment record.
+
+      - name: transaction_fee
+        description: Transaction fee associated with the payment.
+
+      - name: refund_amount
+        description: Refund amount recorded against the payment.
+
+      # Shipment Context
+      - name: shipment_id
+        description: Unique identifier of the shipment associated with the order, if available.
+        data_tests:
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_shipments')
+                field: shipment_id
+
+      - name: warehouse_city
+        description: City of the warehouse from which the order was dispatched.
+
+      - name: shipment_delivery_city
+        description: Destination city recorded in the shipment record.
+
+      - name: shipment_shipping_method
+        description: Shipping method recorded in the shipment record.
+
+      - name: dispatch_date
+        description: Date on which the shipment was dispatched.
+
+      - name: expected_delivery_date
+        description: Expected delivery date recorded for the shipment.
+
+      - name: actual_delivery_date
+        description: Actual date on which the shipment was delivered, if available.
+
+      - name: delivery_days
+        description: Number of calendar days between dispatch and actual delivery.
+
+      - name: delivery_status
+        description: Current delivery status recorded for the shipment.
+
+      - name: delayed_flag
+        description: Flag indicating whether the shipment was delayed.
+
+      # Marketing Campaign Descriptive Context
+      - name: campaign_name
+        description: Name of the marketing campaign.
+
+      - name: campaign_channel
+        description: Marketing channel through which the campaign was conducted.
+
+      - name: campaign_start_date
+        description: Start date of the marketing campaign.
+
+      - name: campaign_end_date
+        description: End date of the marketing campaign.
+
+      - name: campaign_type
+        description: Type or classification of the marketing campaign.
+
+      - name: campaign_target_segment
+        description: Customer segment targeted by the campaign.
+
+      - name: campaign_discount_percentage
+        description: Discount percentage associated with the marketing campaign.
+
+
+
+
+  
+
+  - name: int_order_returns_enriched
+    description: >
+      Return-level intermediate model containing one row per return,
+      enriched with descriptive order, customer, and product context.
+      The model supports return reason analysis, refund analysis,
+      product return patterns, and customer return behaviour.
+
+    columns:
+
+      # Return Core
+      - name: return_id
+        description: Unique identifier for each return record.
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Order associated with the return.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: customer_id
+        description: Customer associated with the return.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: product_id
+        description: Product associated with the return.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: return_date
+        description: Date on which the return was recorded.
+
+      - name: return_reason
+        description: Reason provided for the product return.
+
+      - name: refund_amount
+        description: Refund amount associated with the return.
+
+      - name: return_status
+        description: Current processing status of the return.
+
+      # Order Context
+      - name: order_date
+        description: Date on which the original order was placed.
+
+      - name: order_time
+        description: Time associated with the original order.
+
+      - name: order_status
+        description: Status of the original order.
+
+      - name: shipping_method
+        description: Shipping method selected for the original order.
+
+      - name: delivery_city
+        description: Delivery city recorded on the original order.
+
+      - name: delivery_state
+        description: Delivery state recorded on the original order.
+
+      - name: coupon_code
+        description: Coupon code applied to the original order, if any.
+
+      - name: marketing_channel
+        description: Marketing channel associated with the original order.
+
+      - name: campaign_id
+        description: Marketing campaign associated with the original order, if any.
+
+      # Customer Context
+      - name: customer_signup_date
+        description: Date on which the customer registered.
+
+      - name: customer_gender
+        description: Gender attribute recorded in the customer profile.
+
+      - name: customer_age
+        description: Age recorded in the customer profile.
+
+      - name: customer_age_group
+        description: Age group assigned to the customer.
+
+      - name: customer_state
+        description: State recorded in the customer profile.
+
+      - name: customer_city
+        description: City recorded in the customer profile.
+
+      - name: customer_pincode_prefix
+        description: Postal code prefix recorded in the customer profile.
+
+      - name: customer_segment
+        description: Customer segment assigned to the customer.
+
+      - name: preferred_device
+        description: Customer's preferred shopping device.
+
+      - name: preferred_payment_method
+        description: Customer's preferred payment method.
+
+      - name: acquisition_channel
+        description: Channel through which the customer was acquired.
+
+      - name: customer_last_order_date
+        description: Most recent order date recorded in the customer profile.
+
+      - name: customer_avg_order_value
+        description: Average order value recorded in the customer profile.
+
+      - name: customer_status
+        description: Current status of the customer.
+
+      - name: loyalty_tier
+        description: Loyalty tier assigned to the customer.
+
+      # Product Context
+      - name: product_name
+        description: Name of the returned product.
+
+      - name: category
+        description: Category of the returned product.
+
+      - name: subcategory
+        description: Subcategory of the returned product.
+
+      - name: brand
+        description: Brand associated with the returned product.
+
+      - name: product_launch_date
+        description: Original product launch date.
+
+      - name: product_type
+        description: Type or classification of the product.
+
+
+
+
+
+  - name: int_customer_reviews_enriched
+    description: >
+      Review-level intermediate model containing one row per customer review,
+      enriched with descriptive order, customer, and product information.
+      Supports product rating analysis, sentiment analysis, customer feedback
+      behaviour, and verified purchase analysis.
+
+    columns:
+
+      # Review Core
+      - name: review_id
+        description: Unique identifier for each customer review.
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Order associated with the customer review.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: customer_id
+        description: Customer who submitted the review.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: product_id
+        description: Product associated with the customer review.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: review_date
+        description: Date on which the customer submitted the review.
+
+      - name: rating
+        description: Numerical rating provided by the customer.
+
+      - name: review_sentiment
+        description: Sentiment classification associated with the review.
+
+      - name: verified_purchase
+        description: Indicates whether the review is associated with a verified purchase.
+
+      # Order Context
+      - name: order_date
+        description: Date on which the original order was placed.
+
+      - name: order_status
+        description: Current or recorded status of the original order.
+
+      - name: shipping_method
+        description: Shipping method used for the original order.
+
+      - name: delivery_city
+        description: Delivery city recorded for the original order.
+
+      - name: delivery_state
+        description: Delivery state recorded for the original order.
+
+      - name: marketing_channel
+        description: Marketing channel associated with the original order.
+
+      - name: campaign_id
+        description: Marketing campaign associated with the original order, if any.
+
+      # Customer Context
+      - name: customer_signup_date
+        description: Date on which the customer registered.
+
+      - name: customer_gender
+        description: Gender attribute recorded in the customer profile.
+
+      - name: customer_age_group
+        description: Age group assigned to the customer.
+
+      - name: customer_state
+        description: State recorded in the customer profile.
+
+      - name: customer_city
+        description: City recorded in the customer profile.
+
+      - name: customer_segment
+        description: Customer segment assigned to the customer.
+
+      - name: loyalty_tier
+        description: Loyalty tier assigned to the customer.
+
+      # Product Context
+      - name: product_name
+        description: Name of the reviewed product.
+
+      - name: category
+        description: Category of the reviewed product.
+
+      - name: subcategory
+        description: Subcategory of the reviewed product.
+
+      - name: brand
+        description: Brand associated with the reviewed product.
+
+      - name: product_type
+        description: Type or classification of the reviewed product.
+
+
+
+

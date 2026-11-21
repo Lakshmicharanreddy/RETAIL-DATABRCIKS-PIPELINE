@@ -14,4 +14,4 @@ SELECT
       delivery_status,
       delayed_flag
       
-FROM {{ source('retailflow_raw', 'shipments') }};
+FROM {{ source('retailflow_raw', 'shipments') }}
