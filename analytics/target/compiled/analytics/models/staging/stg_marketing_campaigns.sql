@@ -14,6 +14,13 @@ SELECT
     impressions,
     clicks,
     campaign_cost,
-    roi
+    roi,
+    campaign_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
 
-FROM `retailflow_dev`.`raw`.`marketing_campaigns`;
+
+
+FROM `retailflow_dev`.`raw`.`marketing_campaigns`

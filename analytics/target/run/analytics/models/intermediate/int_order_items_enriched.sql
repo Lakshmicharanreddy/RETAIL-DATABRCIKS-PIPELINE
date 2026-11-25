@@ -1,28 +1,40 @@
 
   
+    
+        create or replace table `retailflow_dev`.`analytics_intermediate`.`int_order_items_enriched`
+      
+      
+    
+      using delta
+    
   
-  
-  create or replace view `retailflow_dev`.`analytics`.`int_order_items_enriched`
-  
-  as (
-    WITH order_items AS (
+      
+      
+      
+      
+      
+      
+      
+      
+      as
+      WITH order_items AS (
 
     SELECT *
-    FROM `retailflow_dev`.`analytics`.`stg_order_items`
+    FROM `retailflow_dev`.`analytics_staging`.`stg_order_items`
 
 ),
 
 orders AS (
 
     SELECT *
-    FROM `retailflow_dev`.`analytics`.`stg_orders`
+    FROM `retailflow_dev`.`analytics_staging`.`stg_orders`
 
 ),
 
 products AS (
 
     SELECT *
-    FROM `retailflow_dev`.`analytics`.`stg_products`
+    FROM `retailflow_dev`.`analytics_staging`.`stg_products`
 
 )
 
@@ -54,6 +66,12 @@ SELECT
     OI.item_revenue,
     OI.item_cost,
     OI.profit,
+    OI.item_updated_at,
+    o.order_updated_at,
+    GREATEST(
+        oi.item_updated_at,
+        COALESCE(o.order_updated_at, oi.item_updated_at)
+    ) AS effective_updated_at,
 
     -- Order-level discount context
     O.discount_percentage AS order_discount_percentage,
@@ -80,4 +98,4 @@ LEFT JOIN orders O
 
 LEFT JOIN products P
     ON OI.product_id = P.product_id
-  )
+  

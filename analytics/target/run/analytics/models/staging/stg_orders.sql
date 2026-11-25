@@ -2,12 +2,10 @@
   
   
   
-  create or replace view `retailflow_dev`.`analytics`.`stg_orders`
+  create or replace view `retailflow_dev`.`analytics_staging`.`stg_orders`
   
   as (
-    --ORDERS STAGING MODEL
-
-SELECT 
+    SELECT 
     order_id,
     customer_id,
     order_date,
@@ -23,7 +21,13 @@ SELECT
     shipping_fee,
     tax_amount,
     final_amount,
-    campaign_id
+    campaign_id,
+    order_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
+
 
 
 FROM `retailflow_dev`.`raw`.`orders`

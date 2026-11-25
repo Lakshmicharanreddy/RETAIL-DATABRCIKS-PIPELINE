@@ -13,13 +13,13 @@
 
 with child as (
     select customer_id as from_field
-    from `retailflow_dev`.`analytics`.`int_order_returns_enriched`
+    from `retailflow_dev`.`analytics_intermediate`.`int_order_returns_enriched`
     where customer_id is not null
 ),
 
 parent as (
     select customer_id as to_field
-    from `retailflow_dev`.`analytics`.`stg_customers`
+    from `retailflow_dev`.`analytics_staging`.`stg_customers`
 )
 
 select

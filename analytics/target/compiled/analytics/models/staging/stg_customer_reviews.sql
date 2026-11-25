@@ -9,6 +9,12 @@ SELECT
     review_date,
     rating,
     TRIM(review_sentiment) AS review_sentiment,
-    verified_purchase
+    verified_purchase,
+    review_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
     
-FROM `retailflow_dev`.`raw`.`customer_reviews`;
+FROM `retailflow_dev`.`raw`.`customer_reviews`
+

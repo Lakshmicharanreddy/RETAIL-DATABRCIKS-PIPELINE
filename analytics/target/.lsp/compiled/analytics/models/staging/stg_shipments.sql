@@ -1,6 +1,7 @@
 
 --SHIPMENTS STAGING MODEL
 
+
 SELECT 
       shipment_id,
       order_id,
@@ -12,6 +13,17 @@ SELECT
       actual_delivery_date,
       DATEDIFF(actual_delivery_date, dispatch_date) AS delivery_days,
       delivery_status,
-      delayed_flag
-      
+      delayed_flag,
+      shipment_updated_at, 
+      _record_hash,
+      _batch_id,
+      _ingested_at,
+      _source_file
+
+
+
+          
 FROM `retailflow_dev`.`raw`.`shipments`
+
+
+

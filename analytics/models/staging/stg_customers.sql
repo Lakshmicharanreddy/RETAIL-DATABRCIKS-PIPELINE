@@ -18,10 +18,16 @@ SELECT
     last_order_date,
     average_order_value,
     TRIM(customer_status) AS customer_status,
-    TRIM(loyalty_tier) AS loyalty_tier
+    TRIM(loyalty_tier) AS loyalty_tier,
+    customer_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
 
 
-FROM {{ source('retailflow_raw', 'customers') }};
+FROM {{ source('retailflow_raw', 'customers') }}
+
 
 
 

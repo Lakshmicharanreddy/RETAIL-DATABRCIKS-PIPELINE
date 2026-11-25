@@ -50,6 +50,12 @@ SELECT
     OI.item_revenue,
     OI.item_cost,
     OI.profit,
+    OI.item_updated_at,
+    o.order_updated_at,
+    GREATEST(
+        oi.item_updated_at,
+        COALESCE(o.order_updated_at, oi.item_updated_at)
+    ) AS effective_updated_at,
 
     -- Order-level discount context
     O.discount_percentage AS order_discount_percentage,
@@ -76,3 +82,26 @@ LEFT JOIN orders O
 
 LEFT JOIN products P
     ON OI.product_id = P.product_id
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

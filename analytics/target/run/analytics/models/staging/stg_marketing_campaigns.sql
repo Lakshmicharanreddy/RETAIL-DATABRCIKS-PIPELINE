@@ -1,11 +1,23 @@
 
   
+    
+        create or replace table `retailflow_dev`.`analytics_staging`.`stg_marketing_campaigns`
+      
+      
+    
+      using delta
+    
   
-  
-  create or replace view `retailflow_dev`.`analytics`.`stg_marketing_campaigns`
-  
-  as (
-    -- MARKETING CAMPAIGNS STAGING MODEL
+      
+      
+      
+      
+      
+      
+      
+      
+      as
+      -- MARKETING CAMPAIGNS STAGING MODEL
 
 SELECT
     campaign_id,
@@ -21,7 +33,14 @@ SELECT
     impressions,
     clicks,
     campaign_cost,
-    roi
+    roi,
+    campaign_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
+
+
 
 FROM `retailflow_dev`.`raw`.`marketing_campaigns`
-  )
+  

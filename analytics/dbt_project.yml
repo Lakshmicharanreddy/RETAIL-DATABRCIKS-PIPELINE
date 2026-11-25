@@ -16,15 +16,15 @@ clean-targets:
   - "dbt_packages"
 
 models:
-  staging:
-    +schema: staging
-    +materialized: table
+  analytics:
+    staging:
+      +schema: staging
+      +materialized: table
 
-  intermediate:
-    +schema: intermediate
-    +materialized: table
+    intermediate:
+      +schema: intermediate
+      +materialized: table
 
-  marts:
-    +schema: marts
-    +materialized: table
-
+    marts:
+      +schema: marts
+      +materialized: table

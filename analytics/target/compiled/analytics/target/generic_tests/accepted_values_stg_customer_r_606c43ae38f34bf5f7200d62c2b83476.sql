@@ -8,7 +8,7 @@ with all_values as (
         review_sentiment as value_field,
         count(*) as n_records
 
-    from `retailflow_dev`.`analytics`.`stg_customer_reviews`
+    from `retailflow_dev`.`analytics_staging`.`stg_customer_reviews`
     group by review_sentiment
 
 )

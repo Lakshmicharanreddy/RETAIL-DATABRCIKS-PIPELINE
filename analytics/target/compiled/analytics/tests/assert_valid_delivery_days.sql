@@ -1,5 +1,5 @@
 SELECT *
-FROM `retailflow_dev`.`analytics`.`stg_shipments`
+FROM `retailflow_dev`.`analytics_staging`.`stg_shipments`
 
 WHERE
     (actual_delivery_date IS NOT NULL

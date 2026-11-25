@@ -8,7 +8,7 @@ with all_values as (
         target_segment as value_field,
         count(*) as n_records
 
-    from `retailflow_dev`.`analytics`.`stg_marketing_campaigns`
+    from `retailflow_dev`.`analytics_staging`.`stg_marketing_campaigns`
     group by target_segment
 
 )

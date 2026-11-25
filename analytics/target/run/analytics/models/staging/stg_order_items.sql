@@ -1,11 +1,23 @@
 
   
+    
+        create or replace table `retailflow_dev`.`analytics_staging`.`stg_order_items`
+      
+      
+    
+      using delta
+    
   
-  
-  create or replace view `retailflow_dev`.`analytics`.`stg_order_items`
-  
-  as (
-    --ORDER ITEMS STAGING MODEL
+      
+      
+      
+      
+      
+      
+      
+      
+      as
+      --ORDER ITEMS STAGING MODEL
 
 
 SELECT 
@@ -17,7 +29,15 @@ SELECT
     discount_percentage,
     item_revenue,
     item_cost,
-    profit
+    profit,
+    item_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
+
+
+
 
 FROM `retailflow_dev`.`raw`.`order_items`
-  )
+  

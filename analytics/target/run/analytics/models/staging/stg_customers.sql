@@ -1,11 +1,23 @@
 
   
+    
+        create or replace table `retailflow_dev`.`analytics_staging`.`stg_customers`
+      
+      
+    
+      using delta
+    
   
-  
-  create or replace view `retailflow_dev`.`analytics`.`stg_customers`
-  
-  as (
-    --CUSTOMERS STAGING MODEL
+      
+      
+      
+      
+      
+      
+      
+      
+      as
+      --CUSTOMERS STAGING MODEL
 
 SELECT 
     customer_id,
@@ -25,8 +37,13 @@ SELECT
     last_order_date,
     average_order_value,
     TRIM(customer_status) AS customer_status,
-    TRIM(loyalty_tier) AS loyalty_tier
+    TRIM(loyalty_tier) AS loyalty_tier,
+    customer_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
 
 
 FROM `retailflow_dev`.`raw`.`customers`
-  )
+  

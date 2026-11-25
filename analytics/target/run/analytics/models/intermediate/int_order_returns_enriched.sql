@@ -1,24 +1,36 @@
 
   
+    
+        create or replace table `retailflow_dev`.`analytics_intermediate`.`int_order_returns_enriched`
+      
+      
+    
+      using delta
+    
   
-  
-  create or replace view `retailflow_dev`.`analytics`.`int_order_returns_enriched`
-  
-  as (
-    WITH returns AS (
-    SELECT * FROM `retailflow_dev`.`analytics`.`stg_returns`
+      
+      
+      
+      
+      
+      
+      
+      
+      as
+      WITH returns AS (
+    SELECT * FROM `retailflow_dev`.`analytics_staging`.`stg_returns`
 ),
 
 orders AS (
-    SELECT * FROM `retailflow_dev`.`analytics`.`stg_orders`
+    SELECT * FROM `retailflow_dev`.`analytics_staging`.`stg_orders`
 ),
 
 customers AS (
-    SELECT * FROM `retailflow_dev`.`analytics`.`stg_customers`
+    SELECT * FROM `retailflow_dev`.`analytics_staging`.`stg_customers`
 ),
 
 products AS (
-    SELECT * FROM `retailflow_dev`.`analytics`.`stg_products`
+    SELECT * FROM `retailflow_dev`.`analytics_staging`.`stg_products`
 )
 
 SELECT
@@ -66,7 +78,17 @@ SELECT
     p.subcategory,
     p.brand,
     p.product_launch_date,
-    p.product_type
+    p.product_type,
+
+    -- Business Update Watermarks
+    r.return_updated_at,
+    o.order_updated_at,
+    p.product_updated_at,
+    GREATEST(
+        r.return_updated_at,
+        COALESCE(o.order_updated_at, r.return_updated_at),
+        COALESCE(p.product_updated_at, r.return_updated_at)
+    ) AS effective_updated_at
 
 FROM returns r
 LEFT JOIN orders o
@@ -75,4 +97,4 @@ LEFT JOIN customers c
     ON r.customer_id = c.customer_id
 LEFT JOIN products p
     ON r.product_id = p.product_id
-  )
+  

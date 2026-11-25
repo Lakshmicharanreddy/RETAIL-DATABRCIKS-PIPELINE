@@ -11,9 +11,19 @@ SELECT
     discount_percentage,
     item_revenue,
     item_cost,
-    profit
+    profit,
+    item_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
 
-FROM {{ source('retailflow_raw','order_items') }};
+
+
+
+FROM {{ source('retailflow_raw','order_items') }}
+
+
 
 
 

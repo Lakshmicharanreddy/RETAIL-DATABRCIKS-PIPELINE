@@ -9,6 +9,14 @@ SELECT
     TRIM(payment_status) AS payment_status,
     amount_paid,
     transaction_fee,
-    refund_amount
+    refund_amount,
+    payment_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
+
+
 
 FROM `retailflow_dev`.`raw`.`payments`
+

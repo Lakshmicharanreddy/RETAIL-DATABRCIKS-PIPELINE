@@ -8,7 +8,7 @@ with all_values as (
         return_reason as value_field,
         count(*) as n_records
 
-    from `retailflow_dev`.`analytics`.`stg_returns`
+    from `retailflow_dev`.`analytics_staging`.`stg_returns`
     group by return_reason
 
 )

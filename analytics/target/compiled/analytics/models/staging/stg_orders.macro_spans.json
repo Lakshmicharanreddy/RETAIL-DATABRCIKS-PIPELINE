@@ -8,9 +8,9 @@
           "index": 0
         },
         "stop": {
-          "line": 1,
-          "col": 36,
-          "index": 35
+          "line": 6,
+          "col": 3,
+          "index": 87
         }
       },
       "expanded_span": {
@@ -29,26 +29,26 @@
     {
       "macro_span": {
         "start": {
-          "line": 25,
+          "line": 33,
           "col": 6,
-          "index": 540
+          "index": 663
         },
         "stop": {
-          "line": 25,
-          "col": 45,
-          "index": 579
+          "line": 33,
+          "col": 46,
+          "index": 703
         }
       },
       "expanded_span": {
         "start": {
-          "line": 25,
+          "line": 28,
           "col": 6,
-          "index": 505
+          "index": 576
         },
         "stop": {
-          "line": 25,
+          "line": 28,
           "col": 37,
-          "index": 536
+          "index": 607
         }
       }
     }

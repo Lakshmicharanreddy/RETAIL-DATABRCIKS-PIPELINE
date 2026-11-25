@@ -1,8 +1,5 @@
 
 
-
---ORDERS STAGING MODEL
-
 SELECT 
     order_id,
     customer_id,
@@ -19,7 +16,14 @@ SELECT
     shipping_fee,
     tax_amount,
     final_amount,
-    campaign_id
+    campaign_id,
+    order_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
 
 
-FROM `retailflow_dev`.`raw`.`orders`;
+
+FROM `retailflow_dev`.`raw`.`orders`
+

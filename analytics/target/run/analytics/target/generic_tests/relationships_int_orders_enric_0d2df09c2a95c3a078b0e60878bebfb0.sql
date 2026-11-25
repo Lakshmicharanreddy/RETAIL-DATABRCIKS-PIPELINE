@@ -13,13 +13,13 @@
 
 with child as (
     select campaign_id as from_field
-    from `retailflow_dev`.`analytics`.`int_orders_enriched`
+    from `retailflow_dev`.`analytics_intermediate`.`int_orders_enriched`
     where campaign_id is not null
 ),
 
 parent as (
     select campaign_id as to_field
-    from `retailflow_dev`.`analytics`.`stg_marketing_campaigns`
+    from `retailflow_dev`.`analytics_staging`.`stg_marketing_campaigns`
 )
 
 select

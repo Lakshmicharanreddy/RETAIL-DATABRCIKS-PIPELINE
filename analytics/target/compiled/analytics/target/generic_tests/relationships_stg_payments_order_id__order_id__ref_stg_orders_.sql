@@ -4,13 +4,13 @@
 
 with child as (
     select order_id as from_field
-    from `retailflow_dev`.`analytics`.`stg_payments`
+    from `retailflow_dev`.`analytics_staging`.`stg_payments`
     where order_id is not null
 ),
 
 parent as (
     select order_id as to_field
-    from `retailflow_dev`.`analytics`.`stg_orders`
+    from `retailflow_dev`.`analytics_staging`.`stg_orders`
 )
 
 select

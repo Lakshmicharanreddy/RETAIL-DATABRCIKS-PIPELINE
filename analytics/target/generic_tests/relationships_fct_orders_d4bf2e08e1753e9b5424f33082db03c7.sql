@@ -1,0 +1,1 @@
+{{ test_relationships(column_name="campaign_id", field="campaign_id", model=get_where_subquery(ref('fct_orders')), to=ref('stg_marketing_campaigns')) }}

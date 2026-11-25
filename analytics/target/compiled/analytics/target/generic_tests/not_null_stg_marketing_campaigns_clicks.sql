@@ -5,7 +5,7 @@
 
 
 select clicks
-from `retailflow_dev`.`analytics`.`stg_marketing_campaigns`
+from `retailflow_dev`.`analytics_staging`.`stg_marketing_campaigns`
 where clicks is null
 
 

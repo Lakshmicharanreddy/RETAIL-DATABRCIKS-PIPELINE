@@ -1,11 +1,24 @@
 
   
+    
+        create or replace table `retailflow_dev`.`analytics_staging`.`stg_shipments`
+      
+      
+    
+      using delta
+    
   
-  
-  create or replace view `retailflow_dev`.`analytics`.`stg_shipments`
-  
-  as (
-    --SHIPMENTS STAGING MODEL
+      
+      
+      
+      
+      
+      
+      
+      
+      as
+      --SHIPMENTS STAGING MODEL
+
 
 SELECT 
       shipment_id,
@@ -18,7 +31,15 @@ SELECT
       actual_delivery_date,
       DATEDIFF(actual_delivery_date, dispatch_date) AS delivery_days,
       delivery_status,
-      delayed_flag
-      
+      delayed_flag,
+      shipment_updated_at, 
+      _record_hash,
+      _batch_id,
+      _ingested_at,
+      _source_file
+
+
+
+          
 FROM `retailflow_dev`.`raw`.`shipments`
-  )
+  

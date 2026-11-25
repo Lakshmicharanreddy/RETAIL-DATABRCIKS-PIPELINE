@@ -1,6 +1,3 @@
-
-
-
 WITH returns AS (
     SELECT * FROM {{ ref('stg_returns') }}
 ),
@@ -62,7 +59,17 @@ SELECT
     p.subcategory,
     p.brand,
     p.product_launch_date,
-    p.product_type
+    p.product_type,
+
+    -- Business Update Watermarks
+    r.return_updated_at,
+    o.order_updated_at,
+    p.product_updated_at,
+    GREATEST(
+        r.return_updated_at,
+        COALESCE(o.order_updated_at, r.return_updated_at),
+        COALESCE(p.product_updated_at, r.return_updated_at)
+    ) AS effective_updated_at
 
 FROM returns r
 LEFT JOIN orders o

@@ -67,6 +67,24 @@ models:
       - name: loyalty_tier
         description: Loyalty classification assigned to the customer.
 
+      - name: customer_updated_at
+        description: "Timestamp when the source customer record was last modified."
+
+      - name: _ingested_at
+        description: "Timestamp when the record was ingested into Databricks."
+
+      - name: _batch_id
+        description: "Unique identifier for the ingestion batch."
+
+      - name: _source_file
+        description: "Name of the source file from which the record was ingested."
+
+      - name: _record_hash
+        description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
+
+
+
+
 
   - name: stg_orders
     description: >
@@ -132,6 +150,23 @@ models:
       - name: campaign_id
         description: Identifier of the marketing campaign associated with the order, if available.
 
+      - name: order_updated_at
+        description: "Timestamp when the source order record was last modified."
+
+      - name: _ingested_at
+        description: "Timestamp when the record was ingested into Databricks."
+
+      - name: _batch_id
+        description: "Unique identifier for the ingestion batch."
+
+      - name: _source_file
+        description: "Name of the source file from which the record was ingested."
+
+      - name: _record_hash
+        description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
+
+
+
 
   
   - name: stg_order_items
@@ -184,7 +219,25 @@ models:
       - name: profit
         description: Profit recorded for the individual order line item.
 
+      - name: item_updated_at
+        description: "Timestamp when the source order item record was last modified."
+
+      - name: _ingested_at
+        description: "Timestamp when the record was ingested into Databricks."
+
+      - name: _batch_id
+        description: "Unique identifier for the ingestion batch."
+
+      - name: _source_file
+        description: "Name of the source file from which the record was ingested."
+
+      - name: _record_hash
+        description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
+
   
+
+
+
   - name: stg_products
     description: >
       Staging model for retail product data. Preserves product attributes,
@@ -236,6 +289,22 @@ models:
 
       - name: return_rate_baseline
         description: Baseline return rate recorded for the product.
+      
+      - name: product_updated_at
+        description: "Timestamp when the source product record was last modified."
+
+      - name: _ingested_at
+        description: "Timestamp when the record was ingested into Databricks."
+
+      - name: _batch_id
+        description: "Unique identifier for the ingestion batch."
+
+      - name: _source_file
+        description: "Name of the source file from which the record was ingested."
+
+      - name: _record_hash
+        description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
+
 
 
 
@@ -282,6 +351,26 @@ models:
 
       - name: refund_amount
         description: Amount refunded against the payment transaction.
+
+      - name: payment_updated_at
+        description: "Timestamp when the source payment record was last modified."
+
+      - name: _ingested_at
+        description: "Timestamp when the record was ingested into Databricks."
+
+      - name: _batch_id
+        description: "Unique identifier for the ingestion batch."
+
+      - name: _source_file
+        description: "Name of the source file from which the record was ingested."
+
+      - name: _record_hash
+        description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
+
+
+
+
+
 
 
   - name: stg_shipments
@@ -332,6 +421,21 @@ models:
 
     - name: delayed_flag
       description: Indicates whether the shipment is classified as delayed.
+
+    - name: shipment_updated_at
+      description: "Timestamp when the source shipment record was last modified."
+
+    - name: _ingested_at
+      description: "Timestamp when the record was ingested into Databricks."
+
+    - name: _batch_id
+      description: "Unique identifier for the ingestion batch."
+
+    - name: _source_file
+      description: "Name of the source file from which the record was ingested."
+
+    - name: _record_hash
+      description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
 
 
 
@@ -399,6 +503,21 @@ models:
 
       - name: verified_purchase
         description: Boolean indicator specifying whether the review is associated with a verified purchase.
+
+      - name: review_updated_at
+        description: "Timestamp when the source review record was last modified."
+
+      - name: _ingested_at
+        description: "Timestamp when the record was ingested into Databricks."
+
+      - name: _batch_id
+        description: "Unique identifier for the ingestion batch."
+
+      - name: _source_file
+        description: "Name of the source file from which the record was ingested."
+
+      - name: _record_hash
+        description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
 
 
 
@@ -482,6 +601,22 @@ models:
                   - Pending
                   - Approved
                   - Rejected
+
+      - name: return_updated_at
+        description: "Timestamp when the source return record was last modified."
+
+      - name: _ingested_at
+        description: "Timestamp when the record was ingested into Databricks."
+
+      - name: _batch_id
+        description: "Unique identifier for the ingestion batch."
+
+      - name: _source_file
+        description: "Name of the source file from which the record was ingested."
+
+      - name: _record_hash
+        description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
+
 
 
 
@@ -596,6 +731,21 @@ models:
         description: Return on investment associated with the campaign. Negative values are permitted when campaign costs exceed generated revenue.
         tests:
           - not_null
+
+      - name: campaign_updated_at
+        description: "Timestamp when the source campaign record was last modified."
+
+      - name: _ingested_at
+        description: "Timestamp when the record was ingested into Databricks."
+
+      - name: _batch_id
+        description: "Unique identifier for the ingestion batch."
+
+      - name: _source_file
+        description: "Name of the source file from which the record was ingested."
+
+      - name: _record_hash
+        description: "Deterministic SHA-256 hash of the record contents, used for duplicate and change detection."
 
 
 

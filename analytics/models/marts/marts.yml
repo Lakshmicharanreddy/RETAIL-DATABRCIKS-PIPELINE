@@ -1,0 +1,518 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      Core order-level fact table at a grain of one row per order_id.
+      Contains additive billed order measures, payment collection and refund
+      amounts, non-additive rate/duration metrics, and foreign keys linking
+      to dim_customers and dim_campaigns.
+
+    columns:
+      # 1. Primary & Foreign Keys
+      - name: order_id
+        description: Primary key uniquely identifying each order.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Foreign key linking to dim_customers.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers') # Update to ref('dim_customers') once built
+                field: customer_id
+
+      - name: campaign_id
+        description: Foreign key linking to dim_campaigns (NULL for organic/direct orders).
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_marketing_campaigns') # Update to ref('dim_campaigns') once built
+                field: campaign_id
+
+      - name: payment_id
+        description: Unique payment transaction identifier associated with the order.
+        data_tests:
+          - unique
+
+      - name: shipment_id
+        description: Unique shipment identifier associated with the order, if dispatched.
+        data_tests:
+          - unique
+
+      # 2. Dates & Timestamps
+      - name: order_date
+        description: Date the order was placed.
+        data_tests:
+          - not_null
+
+      - name: order_time
+        description: Time the order was placed.
+
+      - name: payment_date
+        description: Date the payment record was created.
+
+      - name: dispatch_date
+        description: Date the shipment was dispatched from the warehouse.
+
+      - name: expected_delivery_date
+        description: Estimated delivery date for the shipment.
+
+      - name: actual_delivery_date
+        description: Actual delivery date of the shipment, if delivered.
+
+      # 3. Order-Level Degenerate Dimensions
+      - name: order_status
+        description: Current status of the order (e.g., Delivered, Cancelled, Pending).
+        data_tests:
+          - not_null
+
+      - name: marketing_channel
+        description: Marketing attribution channel recorded on the order.
+
+      - name: shipping_method
+        description: Shipping method selected for the order.
+
+      - name: delivery_city
+        description: Destination city for the order.
+
+      - name: delivery_state
+        description: Destination state for the order.
+
+      - name: coupon_code
+        description: Coupon code applied to the order, if any.
+
+      - name: payment_method
+        description: Payment method used for the order transaction.
+
+      - name: payment_status
+        description: >
+          Status of the payment transaction (Success, Refunded, Failed, Not Charged, Pending).
+          Always evaluate alongside net_payment_collected when analyzing cash collection.
+        data_tests:
+          - not_null
+
+      - name: delivery_status
+        description: Delivery status of the shipment.
+
+      - name: delayed_flag
+        description: Flag indicating whether the shipment was delayed past expected_delivery_date.
+
+      # 4. Additive Billed Order Measures (Safe for SUM)
+      - name: subtotal
+        description: Additive order subtotal (verified to already reflect item-level pricing before shipping and taxes).
+        data_tests:
+          - not_null
+
+      - name: estimated_discount_amount
+        description: >
+          Estimated order-level discount derived as subtotal * (order_discount_percentage / 100).
+          Do not add to item-level discounts without verifying whether they overlap.
+
+      - name: shipping_fee
+        description: Additive shipping fee charged on the order.
+
+      - name: tax_amount
+        description: Additive tax amount charged on the order.
+
+      - name: final_amount
+        description: Additive final billed order amount (subtotal + shipping_fee + tax_amount).
+        data_tests:
+          - not_null
+
+      # 5. Additive Payment & Refund Measures (Safe for SUM)
+      - name: amount_paid
+        description: Gross payment amount recorded on the payment transaction (0 for Failed, Not Charged, and Pending).
+
+      - name: transaction_fee
+        description: Payment gateway transaction fee associated with the payment.
+
+      - name: payment_refund_amount
+        description: Order-level payment refund amount recorded in the payments table (distinct from item-level returns).
+
+      - name: net_payment_collected
+        description: Net payment collected (amount_paid - payment_refund_amount). Filter or segment by payment_status for collection analysis.
+
+      - name: net_order_amount_after_payment_refunds
+        description: Billed final_amount minus payment_refund_amount. Represents net order value after payment reversals, not accounting revenue.
+
+      # 6. Non-Additive Measures (Never SUM)
+      - name: order_discount_percentage
+        description: Non-additive discount percentage recorded at the order level (use AVG, never SUM).
+
+      - name: delivery_days
+        description: Non-additive calendar days between dispatch_date and actual_delivery_date (use AVG/MIN/MAX, never SUM).
+
+      - name: order_updated_at
+        description: Business timestamp indicating when the order record was last updated.
+        data_tests:
+          - not_null
+
+      - name: payment_updated_at
+        description: Business timestamp indicating when the associated payment record was last updated.
+
+      - name: shipment_updated_at
+        description: Business timestamp indicating when the associated shipment record was last updated.
+
+      - name: effective_updated_at
+        description: >
+          Watermark timestamp derived as GREATEST(order_updated_at, payment_updated_at, shipment_updated_at)
+          used to drive incremental MERGE loads across all joined order entities.
+        data_tests:
+          - not_null
+
+        
+
+
+
+
+
+  
+
+  - name: fct_order_items
+    description: >
+      Order-item-level fact table containing one row per order item.
+      Includes product sales, quantity, discounts, cost, profit,
+      and profitability measures. Designed for product performance,
+      sales analysis, and item-level profitability reporting.
+
+    columns:
+
+      # Primary and Foreign Keys
+      - name: order_item_id
+        description: Unique identifier for each order item.
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Order associated with the order item.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: product_id
+        description: Product associated with the order item.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: customer_id
+        description: Customer who placed the order.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: campaign_id
+        description: Marketing campaign associated with the order, if applicable.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_marketing_campaigns')
+                field: campaign_id
+
+      # Dates and Time
+      - name: order_date
+        description: Date on which the order was placed.
+        tests:
+          - not_null
+
+      - name: order_time
+        description: Time at which the order was placed.
+
+      # Order Descriptive Attributes
+      - name: order_status
+        description: Current or recorded status of the associated order.
+
+      - name: marketing_channel
+        description: Marketing channel associated with the order.
+
+      - name: shipping_method
+        description: Shipping method selected for the order.
+
+      - name: delivery_city
+        description: City to which the order is being delivered.
+
+      - name: delivery_state
+        description: State to which the order is being delivered.
+
+      - name: coupon_code
+        description: Coupon code applied to the order, if any.
+
+      # Additive Line-Item Measures
+      - name: quantity
+        description: Number of units of the product included in the order item.
+
+      - name: gross_item_amount
+        description: Gross item amount calculated as quantity multiplied by unit price.
+
+      - name: estimated_item_discount_amount
+        description: Estimated item discount calculated as gross item amount minus item revenue.
+
+      - name: item_revenue
+        description: Net revenue recorded for the order item.
+
+      - name: item_cost
+        description: Total cost recorded for the order item.
+
+      - name: profit
+        description: Profit recorded for the order item.
+
+      # Unit-Level and Non-Additive Measures
+      - name: unit_price
+        description: Selling price per individual product unit. Do not sum across items.
+
+      - name: item_discount_percentage
+        description: Discount percentage applied at the individual order-item level. Do not sum.
+
+      - name: order_discount_percentage
+        description: Discount percentage recorded at the overall order level. Repeated across order items; do not average without accounting for order grain.
+
+      - name: item_profit_margin_pct
+        description: >
+          Individual order-item profit margin calculated as profit
+          divided by item revenue multiplied by 100.
+          For overall margin, use total profit divided by total item revenue.
+
+
+      - name: item_updated_at
+        description: Business timestamp indicating when the line-item record was last updated.
+        data_tests:
+          - not_null
+
+      - name: order_updated_at
+        description: Business timestamp indicating when the parent order record was last updated.
+        data_tests:
+          - not_null
+
+      - name: effective_updated_at
+        description: >
+          Watermark timestamp derived as GREATEST(item_updated_at, order_updated_at)
+          used to capture both item-level edits and parent order status updates during incremental MERGE loads.
+        data_tests:
+          - not_null
+
+
+
+
+
+
+  - name: fct_returns
+    description: >
+      Incremental return-level fact table at a grain of one row per return_id.
+      Tracks return reasons, statuses, and item-level refund amounts.
+
+    columns:
+      - name: return_id
+        description: Primary key uniquely identifying each product return.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Foreign key linking to fct_orders.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+
+      - name: customer_id
+        description: Foreign key linking to dim_customers.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers') # Update to ref('dim_customers') once built
+                field: customer_id
+
+      - name: product_id
+        description: Foreign key linking to dim_products.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products') # Update to ref('dim_products') once built
+                field: product_id
+
+      - name: effective_updated_at
+        description: Effective watermark derived from return_updated_at, order_updated_at, and product_updated_at.
+        data_tests:
+          - not_null
+
+      - name: refund_amount
+        description: Additive refund amount issued for the returned item.
+        data_tests:
+          - not_null
+
+
+
+
+
+
+
+  - name: fct_customer_reviews
+    description: >
+      Incremental customer review fact table at a grain of one row per review_id.
+      Tracks product ratings, sentiment, and verified purchase status.
+
+    columns:
+      - name: review_id
+        description: Primary key uniquely identifying each customer review.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Foreign key linking to fct_orders.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+
+      - name: customer_id
+        description: Foreign key linking to dim_customers.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers') # Update to ref('dim_customers') once built
+                field: customer_id
+
+      - name: product_id
+        description: Foreign key linking to dim_products.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products') # Update to ref('dim_products') once built
+                field: product_id
+
+      - name: effective_updated_at
+        description: Effective watermark derived from review_updated_at, order_updated_at, and product_updated_at.
+        data_tests:
+          - not_null
+
+      - name: rating
+        description: Non-additive customer star rating (use AVG or count by rating, never SUM).
+        data_tests:
+          - not_null
+
+
+
+
+
+  - name: fct_marketing_campaigns
+    description: >
+      Campaign-grain fact table (1 row per campaign_id) preserving additive
+      campaign spend, impressions, clicks, conversions, and generated revenue
+      without order-level duplication.
+
+    columns:
+      - name: campaign_id
+        description: Primary key uniquely identifying each marketing campaign.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: campaign_name
+        description: Name of the marketing campaign.
+        data_tests:
+          - not_null
+
+      - name: campaign_cost
+        description: Additive total advertising spend recorded for the campaign.
+
+      - name: revenue_generated
+        description: Additive total gross revenue attributed to the campaign.
+
+      - name: net_campaign_contribution
+        description: >
+          Revenue generated minus campaign cost (revenue_generated - campaign_cost).
+          Represents direct campaign contribution before COGS, shipping, and overhead—not accounting net profit.
+
+      - name: reported_roi
+        description: Source-reported ROI value retained directly from marketing_campaigns without recalculation.
+
+      - name: click_through_rate_pct
+        description: Non-additive click-through rate calculated as (clicks / impressions) * 100.
+
+      - name: click_to_conversion_rate_pct
+        description: Non-additive click-to-conversion rate calculated as (conversions / clicks) * 100.
+
+      - name: cost_per_conversion
+        description: Non-additive average spend per conversion calculated as campaign_cost / conversions.
+
+      - name: campaign_updated_at
+        description: Business timestamp indicating when the campaign record was last updated.
+        data_tests:
+          - not_null
+
+
+
+
+
+  - name: dim_customers
+    description: >
+      Customer dimension table (1 row per customer_id) containing demographics,
+      location, loyalty segmentation, and customer profile snapshot metrics.
+    columns:
+      - name: customer_id
+        description: Primary key uniquely identifying each customer.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_signup_date
+        description: Date the customer registered.
+        data_tests:
+          - not_null
+      - name: customer_updated_at
+        description: Business timestamp indicating when the customer profile was last updated.
+        data_tests:
+          - not_null
+
+
+
+
+  - name: dim_products
+    description: >
+      Product dimension table (1 row per product_id) containing product hierarchy,
+      catalog pricing, unit margins, ratings, and baseline return rates.
+    columns:
+      - name: product_id
+        description: Primary key uniquely identifying each product.
+        data_tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Name of the product.
+        data_tests:
+          - not_null
+      - name: catalog_price
+        description: Standard catalog retail selling price per unit.
+        data_tests:
+          - not_null
+      - name: product_updated_at
+        description: Business timestamp indicating when the product record was last updated.
+        data_tests:
+          - not_null
+
+
+
+
+

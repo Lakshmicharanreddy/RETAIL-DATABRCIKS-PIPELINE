@@ -41,6 +41,14 @@ SELECT
     o.shipping_fee,
     o.tax_amount,
     o.final_amount,
+    o.order_updated_at,
+    p.payment_updated_at,
+    s.shipment_updated_at,
+    GREATEST(
+        o.order_updated_at,
+        COALESCE(p.payment_updated_at, o.order_updated_at),
+        COALESCE(s.shipment_updated_at, o.order_updated_at)
+    ) AS effective_updated_at,
 
     -- Customer Context (Non-additive customer-level profile attributes)
     c.customer_signup_date,
@@ -100,3 +108,9 @@ LEFT JOIN shipments s
     ON o.order_id = s.order_id
 LEFT JOIN marketing_campaigns mc
     ON o.campaign_id = mc.campaign_id
+
+
+
+
+
+

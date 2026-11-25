@@ -21,8 +21,8 @@
         },
         "stop": {
           "line": 7,
-          "col": 56,
-          "index": 100
+          "col": 64,
+          "index": 108
         }
       }
     },
@@ -43,12 +43,12 @@
         "start": {
           "line": 14,
           "col": 10,
-          "index": 148
+          "index": 156
         },
         "stop": {
           "line": 14,
-          "col": 51,
-          "index": 189
+          "col": 59,
+          "index": 205
         }
       }
     },
@@ -69,12 +69,12 @@
         "start": {
           "line": 21,
           "col": 10,
-          "index": 239
+          "index": 255
         },
         "stop": {
           "line": 21,
-          "col": 53,
-          "index": 282
+          "col": 61,
+          "index": 306
         }
       }
     }

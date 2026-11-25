@@ -1,7 +1,9 @@
-{{ config(static_analysis='off') }}
-
-
---ORDERS STAGING MODEL
+{{
+    config(
+        materialized='view',
+        static_analysis='off'
+    )
+}}
 
 SELECT 
     order_id,
@@ -19,8 +21,15 @@ SELECT
     shipping_fee,
     tax_amount,
     final_amount,
-    campaign_id
+    campaign_id,
+    order_updated_at, 
+    _record_hash,
+    _batch_id,
+    _ingested_at,
+    _source_file
 
 
-FROM {{ source('retailflow_raw','orders') }};
+
+FROM {{ source('retailflow_raw', 'orders') }}
+
 
