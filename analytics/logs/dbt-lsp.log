@@ -115295,3 +115295,457 @@ Finished 'compile' successfully for target 'dev' [2.2s]
 Processed: 20 models | 1 snapshot
 Summary: 21 total | 21 success
 06:06:22.283207 [info ]: Cached model count updated: 20 models (accurate)
+==================== 2026-11-28T04:35:40.377606Z | 00000000-0000-0000-0000-000000000000 ====================
+==================== 2026-11-28T04:35:40.379404Z | 403ba236-0191-4db9-9e1d-38721b3ec4c2 ====================
+04:35:40.379654 [info ]: Starting dbt LSP server
+04:35:40.379834 [info ]: Connecting to LSP client on port 8000
+04:35:40.397331 [info ]: Successfully connected to LSP client
+04:35:40.397428 [info ]: Creating LSP service...
+04:35:40.404905 [info ]: Creating LSP server...
+04:35:40.404987 [info ]: Starting LSP server...
+04:35:40.475130 [info ]: Loading ~/.dbt/profiles.yml
+==================== 2026-11-28T04:35:40.530905Z | fcf02182-a08b-4187-b911-c168dfde85e2 ====================
+04:35:40.531087 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully [182us]
+==================== 2026-11-28T04:35:40.733611Z | 572745ad-e0c4-44b5-bc8c-ec88d508c206 ====================
+04:35:40.733959 [info ]: Started loading project
+04:35:40.735779 [info ]: Loading ~/.dbt/profiles.yml
+04:35:40.756699 [debug]:    Started loading packages
+04:35:40.771304 [debug]:     Loaded [  0.01s] packages
+04:35:40.774163 [info ]: Finished loading project [  0.04s]
+04:35:40.775317 [info ]: Started parsing (27 nodes)
+04:35:40.849245 [debug]:    Started building model nodes
+04:35:40.849244 [debug]:    Started building model nodes
+04:35:40.849251 [debug]:    Started building model nodes
+04:35:40.849349 [debug]:   Finished [  0.00s] building model nodes
+04:35:40.849354 [debug]:   Finished [  0.00s] building model nodes
+04:35:40.849358 [debug]:   Finished [  0.00s] building model nodes
+04:35:40.850649 [debug]: Finished parsing models/intermediate/intermediate.yml [  0.00s]
+04:35:40.850673 [debug]:    Started resolving data tests
+04:35:40.850679 [debug]:    Started resolving data tests
+04:35:40.850679 [debug]:    Started resolving data tests
+04:35:40.850813 [debug]:   Finished [  0.00s] resolving data tests
+04:35:40.850816 [debug]:   Finished [  0.00s] resolving data tests
+04:35:40.850820 [debug]:   Finished [  0.00s] resolving data tests
+04:35:40.853694 [debug]: Finished parsing models/marts/marts.yml [  0.00s]
+04:35:40.854905 [debug]: Finished parsing models/sources.yml [  0.00s]
+04:35:40.858660 [debug]: Finished parsing models/staging/staging.yml [  0.00s]
+04:35:40.859313 [debug]: Finished parsing snapshots/customers_snapshot.yml [  0.00s]
+04:35:40.859661 [debug]: Finished parsing snapshots/products_snapshot.yml [  0.00s]
+04:35:40.877126 [debug]: Finished parsing snapshots/customers_snapshot.yml:2:11 (customers_snapshot) [  0.01s]
+04:35:40.884974 [debug]: Finished parsing models/intermediate/int_customer_reviews_enriched.sql [  0.01s]
+04:35:40.886575 [debug]: Finished parsing models/intermediate/int_order_items_enriched.sql [  0.00s]
+04:35:40.888433 [debug]: Finished parsing models/intermediate/int_order_returns_enriched.sql [  0.00s]
+04:35:40.889713 [debug]: Finished parsing models/intermediate/int_orders_enriched.sql [  0.00s]
+04:35:40.891735 [debug]: Finished parsing models/marts/dim_customers.sql [  0.00s]
+04:35:40.893175 [debug]: Finished parsing models/marts/dim_products.sql [  0.00s]
+04:35:40.895081 [debug]: Finished parsing models/marts/fct_customer_reviews.sql [  0.00s]
+04:35:40.896524 [debug]: Finished parsing models/marts/fct_marketing_campaigns.sql [  0.00s]
+04:35:40.898928 [debug]: Finished parsing models/marts/fct_order_items.sql [  0.00s]
+04:35:40.900479 [debug]: Finished parsing models/marts/fct_orders.sql [  0.00s]
+04:35:40.901923 [debug]: Finished parsing models/marts/fct_returns.sql [  0.00s]
+04:35:40.903120 [debug]: Finished parsing models/staging/stg_customer_reviews.sql [  0.00s]
+04:35:40.904586 [debug]: Finished parsing models/staging/stg_customers.sql [  0.00s]
+04:35:40.905817 [debug]: Finished parsing models/staging/stg_marketing_campaigns.sql [  0.00s]
+04:35:40.907140 [debug]: Finished parsing models/staging/stg_order_items.sql [  0.00s]
+04:35:40.908885 [debug]: Finished parsing models/staging/stg_orders.sql [  0.00s]
+04:35:40.910150 [debug]: Finished parsing models/staging/stg_payments.sql [  0.00s]
+04:35:40.911256 [debug]: Finished parsing models/staging/stg_products.sql [  0.00s]
+04:35:40.912385 [debug]: Finished parsing models/staging/stg_returns.sql [  0.00s]
+04:35:40.913690 [debug]:    Started building model nodes
+04:35:40.930627 [debug]:   Finished [  0.02s] building model nodes
+04:35:40.931202 [debug]: Finished parsing models/staging/stg_shipments.sql [  0.02s]
+04:35:40.934319 [debug]:    Started resolving data tests
+04:35:40.936685 [debug]: Finished parsing tests/assert_valid_delivery_days.sql [  0.00s]
+04:35:40.936713 [debug]:   Finished [  0.00s] resolving data tests
+04:35:40.938397 [debug]:    Started typechecking macros
+04:35:41.289392 [debug]:   Finished [  0.35s] typechecking macros
+04:35:41.354584 [info ]: Finished parsing [  0.58s] (27 nodes, 0 skipped, 0 errors)
+04:35:41.388154 [info ]: Cached model count updated: 20 models (estimate)
+04:35:41.388231 [info ]: Cached model count updated: 20 models (accurate)
+04:35:41.388859 [info ]: Started scheduling
+04:35:41.392626 [info ]: Finished scheduling [  0.00s]
+04:35:41.394096 [debug]: Compilation - 2 nodes selected: {"model.analytics.stg_customers", "snapshot.analytics.customers_snapshot"}
+04:35:41.396085 [info ]: Started scheduling
+04:35:41.396962 [info ]: Finished scheduling [  0.00s]
+04:35:41.398257 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "orders" }) and interval: None
+04:35:41.399120 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "customers" }) and interval: None
+04:35:41.399167 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "products" }) and interval: None
+04:35:41.399186 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "returns" }) and interval: None
+04:35:41.399200 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "payments" }) and interval: None
+04:35:41.399214 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "customer_reviews" }) and interval: None
+04:35:41.399228 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "marketing_campaigns" }) and interval: None
+04:35:41.399242 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "shipments" }) and interval: None
+04:35:41.399258 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "order_items" }) and interval: None
+04:35:41.411865 [info ]: Started building task graph
+04:35:41.412749 [info ]: Finished building task graph [  0.00s]
+04:35:41.464483 [info ]: Started rendering (2 nodes)
+04:35:41.464681 [info ]: Started snapshot analytics_snapshots.customers_snapshot
+04:35:41.464779 [debug]: Started rendering snapshot analytics_snapshots.customers_snapshot
+04:35:41.465120 [info ]: Started model analytics_staging.stg_customers
+04:35:41.477352 [debug]: Started rendering model analytics_staging.stg_customers
+04:35:41.490378 [debug]: Compiled SQL for node snapshot.analytics.customers_snapshot at target\.lsp\compiled\analytics\snapshots\customers_snapshot.yml\customers_snapshot.sql
+04:35:41.490847 [debug]: Compiled SQL for node model.analytics.stg_customers at target\.lsp\compiled\analytics\models\staging\stg_customers.sql
+04:35:41.492128 [debug]: Finished rendering [  0.01s] model analytics_staging.stg_customers [success]
+04:35:41.492358 [info ]: Started analyzing (2 nodes)
+04:35:41.492400 [debug]: Started analyzing model analytics_staging.stg_customers
+04:35:41.493832 [debug]: Finished rendering [  0.03s] snapshot analytics_snapshots.customers_snapshot [success]
+04:35:41.494094 [info ]: Finished rendering [  0.03s] (2 nodes, 0 skipped, 0 errors)
+04:35:41.494344 [debug]: Started analyzing snapshot analytics_snapshots.customers_snapshot
+04:35:41.531240 [debug]: Finished analyzing [  0.04s] snapshot analytics_snapshots.customers_snapshot [success]
+04:35:41.532755 [info ]:  Succeeded snapshot analytics_snapshots.customers_snapshot (snapshot) [1 of 2 in 0.07s]
+04:35:41.576789 [debug]: Finished analyzing [  0.08s] model analytics_staging.stg_customers [success]
+04:35:41.577018 [info ]: Finished analyzing [  0.08s] (2 nodes, 0 skipped, 0 errors)
+04:35:41.577075 [info ]:  Succeeded model analytics_staging.stg_customers (table) [2 of 2 in 0.10s]
+04:35:41.621291 [info ]: Started scheduling
+04:35:41.621689 [info ]: Finished scheduling [  0.00s]
+04:35:41.622372 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [888ms]
+Processed: 1 model | 1 snapshot
+Summary: 2 total | 2 success
+04:35:41.622975 [info ]: Cached model count updated: 20 models (accurate)
+==================== 2026-11-28T04:35:43.394476Z | 23bcec37-b27b-403d-ba8b-40b5b7d91554 ====================
+04:35:43.395217 [info ]: Started loading project
+04:35:43.399800 [info ]: Loading ~/.dbt/profiles.yml
+04:35:43.473670 [info ]: Finished loading project [  0.08s]
+04:35:43.546271 [info ]: Cached model count updated: 20 models (estimate)
+04:35:43.546310 [info ]: Cached model count updated: 20 models (accurate)
+04:35:43.546399 [info ]: Started scheduling
+04:35:43.546733 [info ]: Finished scheduling [  0.00s]
+04:35:43.546772 [debug]: Compilation - 21 nodes selected: {"model.analytics.dim_customers", "model.analytics.dim_products", "model.analytics.fct_customer_reviews", "model.analytics.fct_marketing_campaigns", "model.analytics.fct_order_items", "model.analytics.fct_orders", "model.analytics.fct_returns", "model.analytics.int_customer_reviews_enriched", "model.analytics.int_order_items_enriched", "model.analytics.int_order_returns_enriched", "model.analytics.int_orders_enriched", "model.analytics.stg_customer_reviews", "model.analytics.stg_customers", "model.analytics.stg_marketing_campaigns", "model.analytics.stg_order_items", "model.analytics.stg_orders", "model.analytics.stg_payments", "model.analytics.stg_products", "model.analytics.stg_returns", "model.analytics.stg_shipments", "snapshot.analytics.customers_snapshot"}
+04:35:43.549567 [info ]:    Started downloading referenced relations (1 items)
+04:35:43.550004 [debug]: Databricks driver resolved: databricks 0.21.0.dev+dbt0.21.15
+04:35:45.259361 [debug]: Ignoring unsupported LSP notification
+04:35:50.715792 [debug]:    Started downloading `retailflow_dev`.`analytics_marts`
+04:35:50.717300 [debug]: create_debug_span(...).entered() took 123.8µs
+04:35:50.776176 [debug]: Query executed on node unknown:
+
+SELECT
+    table_name,
+    if(table_type IN ('EXTERNAL', 'MANAGED', 'MANAGED_SHALLOW_CLONE', 'EXTERNAL_SHALLOW_CLONE'), 'table', lower(table_type)) AS table_type,
+    lower(data_source_format) AS file_format,
+    table_schema,
+    table_owner,
+    table_catalog,
+    if(
+    table_type IN (
+        'EXTERNAL',
+        'MANAGED',
+        'MANAGED_SHALLOW_CLONE',
+        'EXTERNAL_SHALLOW_CLONE'
+    ),
+    lower(table_type),
+    NULL
+    ) AS databricks_table_type
+FROM `system`.`information_schema`.`tables`
+WHERE table_catalog = 'retailflow_dev'
+    AND table_schema = 'analytics_marts'
+04:35:50.776344 [debug]:     Failed [  0.06s] `retailflow_dev`.`analytics_marts` (error: Cancelled: SQL statement execution was cancelled)
+04:35:50.794694 [info ]:     Failed [  7.25s] downloading referenced relations (error: Adapter operation was cancelled)
+04:35:50.832914 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [7.4s]
+04:35:50.833314 [info ]: Cached model count updated: 20 models (accurate)
+04:35:50.839339 [info ]: Waiting for lease on 'target' directory
+==================== 2026-11-28T04:35:51.065690Z | 2d9fd156-569a-416f-8185-f4856884361b ====================
+04:35:51.066137 [info ]: Started loading project
+04:35:51.068248 [info ]: Loading ~/.dbt/profiles.yml
+04:35:51.088837 [info ]: Finished loading project [  0.02s]
+==================== 2026-11-28T04:35:51.094054Z | c1595dfd-3d0a-419f-9b24-0c51bde15b55 ====================
+04:35:51.094138 [info ]: Started loading project
+04:35:51.095183 [info ]: Loading ~/.dbt/profiles.yml
+04:35:51.119747 [debug]:    Started loading packages
+04:35:51.142434 [debug]:     Loaded [  0.02s] packages
+04:35:51.145248 [info ]: Finished loading project [  0.05s]
+04:35:51.145876 [info ]: Started parsing (27 nodes)
+04:35:51.254647 [debug]:    Started building model nodes
+04:35:51.254686 [debug]:   Finished [  0.00s] building model nodes
+04:35:51.254883 [debug]:    Started building model nodes
+04:35:51.254926 [debug]:   Finished [  0.00s] building model nodes
+04:35:51.254966 [debug]:    Started building model nodes
+04:35:51.255012 [debug]:   Finished [  0.00s] building model nodes
+04:35:51.255960 [debug]:    Started resolving data tests
+04:35:51.256025 [debug]:   Finished [  0.00s] resolving data tests
+04:35:51.256123 [debug]:    Started resolving data tests
+04:35:51.256123 [debug]:    Started resolving data tests
+04:35:51.256175 [debug]:   Finished [  0.00s] resolving data tests
+04:35:51.256175 [debug]:   Finished [  0.00s] resolving data tests
+04:35:51.257794 [debug]: Finished parsing models/intermediate/intermediate.yml [  0.00s]
+04:35:51.260646 [debug]: Finished parsing models/marts/marts.yml [  0.00s]
+04:35:51.261225 [debug]: Finished parsing models/sources.yml [  0.00s]
+04:35:51.263801 [debug]: Finished parsing models/staging/staging.yml [  0.00s]
+04:35:51.264214 [debug]: Finished parsing snapshots/customers_snapshot.yml [  0.00s]
+04:35:51.264535 [debug]: Finished parsing snapshots/products_snapshot.yml [  0.00s]
+04:35:51.273697 [debug]: Finished parsing snapshots/customers_snapshot.yml:2:11 (customers_snapshot) [  0.00s]
+04:35:51.278049 [debug]: Finished parsing snapshots/products_snapshot.yml:3:11 (products_snapshot) [  0.00s]
+04:35:51.279641 [debug]: Finished parsing models/intermediate/int_customer_reviews_enriched.sql [  0.00s]
+04:35:51.281400 [debug]: Finished parsing models/intermediate/int_order_items_enriched.sql [  0.00s]
+04:35:51.282782 [debug]: Finished parsing models/intermediate/int_order_returns_enriched.sql [  0.00s]
+04:35:51.284492 [debug]: Finished parsing models/intermediate/int_orders_enriched.sql [  0.00s]
+04:35:51.285702 [debug]: Finished parsing models/marts/dim_customers.sql [  0.00s]
+04:35:51.286704 [debug]: Finished parsing models/marts/dim_products.sql [  0.00s]
+04:35:51.287714 [debug]: Finished parsing models/marts/fct_customer_reviews.sql [  0.00s]
+04:35:51.288813 [debug]: Finished parsing models/marts/fct_marketing_campaigns.sql [  0.00s]
+04:35:51.290408 [debug]: Finished parsing models/marts/fct_order_items.sql [  0.00s]
+04:35:51.291900 [debug]: Finished parsing models/marts/fct_orders.sql [  0.00s]
+04:35:51.293698 [debug]: Finished parsing models/marts/fct_returns.sql [  0.00s]
+04:35:51.294750 [debug]: Finished parsing models/staging/stg_customer_reviews.sql [  0.00s]
+04:35:51.295682 [debug]: Finished parsing models/staging/stg_customers.sql [  0.00s]
+04:35:51.296508 [debug]: Finished parsing models/staging/stg_marketing_campaigns.sql [  0.00s]
+04:35:51.297269 [debug]: Finished parsing models/staging/stg_order_items.sql [  0.00s]
+04:35:51.298400 [debug]: Finished parsing models/staging/stg_orders.sql [  0.00s]
+04:35:51.299633 [debug]: Finished parsing models/staging/stg_payments.sql [  0.00s]
+04:35:51.300670 [debug]: Finished parsing models/staging/stg_products.sql [  0.00s]
+04:35:51.301594 [debug]: Finished parsing models/staging/stg_returns.sql [  0.00s]
+04:35:51.302753 [debug]:    Started building model nodes
+04:35:51.319693 [debug]:   Finished [  0.02s] building model nodes
+04:35:51.319862 [debug]: Finished parsing models/staging/stg_shipments.sql [  0.02s]
+04:35:51.322976 [debug]:    Started resolving data tests
+04:35:51.324807 [debug]: Finished parsing tests/assert_valid_delivery_days.sql [  0.00s]
+04:35:51.324840 [debug]:   Finished [  0.00s] resolving data tests
+04:35:51.326278 [debug]:    Started typechecking macros
+04:35:51.615401 [debug]:   Finished [  0.29s] typechecking macros
+04:35:51.617094 [info ]: Finished parsing [  0.47s] (27 nodes, 0 skipped, 0 errors)
+04:35:51.618762 [info ]: Cached model count updated: 20 models (estimate)
+04:35:51.618782 [info ]: Cached model count updated: 20 models (accurate)
+04:35:51.618845 [info ]: Started scheduling
+04:35:51.619005 [info ]: Finished scheduling [  0.00s]
+04:35:51.619030 [debug]: Compilation - 2 nodes selected: {"model.analytics.stg_products", "snapshot.analytics.products_snapshot"}
+04:35:51.619058 [info ]: Started scheduling
+04:35:51.619377 [info ]: Finished scheduling [  0.00s]
+04:35:51.619644 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "orders" }) and interval: None
+04:35:51.619660 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "returns" }) and interval: None
+04:35:51.619665 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "shipments" }) and interval: None
+04:35:51.619669 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "customer_reviews" }) and interval: None
+04:35:51.619673 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "products" }) and interval: None
+04:35:51.619676 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "payments" }) and interval: None
+04:35:51.619679 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "customers" }) and interval: None
+04:35:51.619682 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "order_items" }) and interval: None
+04:35:51.619685 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "retailflow_dev", schema: "raw", table: "marketing_campaigns" }) and interval: None
+04:35:51.621762 [info ]: Started building task graph
+04:35:51.621820 [info ]: Finished building task graph [  0.00s]
+04:35:51.629388 [info ]: Started rendering (2 nodes)
+04:35:51.629431 [info ]: Started snapshot analytics_snapshots.products_snapshot
+04:35:51.629447 [debug]: Started rendering snapshot analytics_snapshots.products_snapshot
+04:35:51.629481 [info ]: Started model analytics_staging.stg_products
+04:35:51.629490 [debug]: Started rendering model analytics_staging.stg_products
+04:35:51.631908 [debug]: Compiled SQL for node model.analytics.stg_products at target\.lsp\compiled\analytics\models\staging\stg_products.sql
+04:35:51.632188 [debug]: Finished rendering [  0.00s] model analytics_staging.stg_products [success]
+04:35:51.632257 [info ]: Started analyzing (2 nodes)
+04:35:51.632277 [debug]: Started analyzing model analytics_staging.stg_products
+04:35:51.632377 [debug]: Compiled SQL for node snapshot.analytics.products_snapshot at target\.lsp\compiled\analytics\snapshots\products_snapshot.yml\products_snapshot.sql
+04:35:51.632582 [debug]: Finished rendering [  0.00s] snapshot analytics_snapshots.products_snapshot [success]
+04:35:51.632625 [info ]: Finished rendering [  0.00s] (2 nodes, 0 skipped, 0 errors)
+04:35:51.632675 [debug]: Started analyzing snapshot analytics_snapshots.products_snapshot
+04:35:51.633009 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_products [success]
+04:35:51.633045 [info ]:  Succeeded model analytics_staging.stg_products (table) [2 of 2 in 0.00s]
+04:35:51.633081 [debug]: Finished analyzing [  0.00s] snapshot analytics_snapshots.products_snapshot [success]
+04:35:51.633106 [info ]: Finished analyzing [  0.00s] (2 nodes, 0 skipped, 0 errors)
+04:35:51.633115 [info ]:  Succeeded snapshot analytics_snapshots.products_snapshot (snapshot) [1 of 2 in 0.00s]
+04:35:51.641874 [info ]: Started scheduling
+04:35:51.642089 [info ]: Finished scheduling [  0.00s]
+04:35:51.642313 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [548ms]
+Processed: 1 model | 1 snapshot
+Summary: 2 total | 2 success
+04:35:51.642392 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [576ms]
+04:35:51.642446 [info ]: Cached model count updated: 20 models (accurate)
+==================== 2026-11-28T04:35:53.318137Z | b0e4d381-9169-400e-91ee-14c9139d4e58 ====================
+04:35:53.318327 [info ]: Started loading project
+04:35:53.320303 [info ]: Loading ~/.dbt/profiles.yml
+04:35:53.340532 [info ]: Finished loading project [  0.02s]
+04:35:53.395851 [info ]: Cached model count updated: 20 models (estimate)
+04:35:53.395883 [info ]: Cached model count updated: 20 models (accurate)
+04:35:53.395953 [info ]: Started scheduling
+04:35:53.396266 [info ]: Finished scheduling [  0.00s]
+04:35:53.396295 [debug]: Compilation - 22 nodes selected: {"model.analytics.dim_customers", "model.analytics.dim_products", "model.analytics.fct_customer_reviews", "model.analytics.fct_marketing_campaigns", "model.analytics.fct_order_items", "model.analytics.fct_orders", "model.analytics.fct_returns", "model.analytics.int_customer_reviews_enriched", "model.analytics.int_order_items_enriched", "model.analytics.int_order_returns_enriched", "model.analytics.int_orders_enriched", "model.analytics.stg_customer_reviews", "model.analytics.stg_customers", "model.analytics.stg_marketing_campaigns", "model.analytics.stg_order_items", "model.analytics.stg_orders", "model.analytics.stg_payments", "model.analytics.stg_products", "model.analytics.stg_returns", "model.analytics.stg_shipments", "snapshot.analytics.customers_snapshot", "snapshot.analytics.products_snapshot"}
+04:35:53.398330 [info ]:    Started downloading referenced relations (1 items)
+04:35:55.328858 [debug]:    Started downloading `retailflow_dev`.`analytics_marts`
+04:35:55.329012 [debug]: create_debug_span(...).entered() took 23.8µs
+04:35:57.091149 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.7617698s
+04:35:57.091181 [debug]: reader.schema() took 4.4µs
+04:35:57.098934 [debug]: batch-consume loop (for res in reader) took 7.7256ms
+04:35:57.099809 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.7707473s
+04:35:57.104432 [debug]: concat_batches + normalize_result_column_names took 4.5728ms
+04:35:57.104478 [debug]: record_current_span_status_from_attrs took 14.7µs
+04:35:57.104489 [debug]: Query executed on node unknown:
+
+SELECT
+    table_name,
+    if(table_type IN ('EXTERNAL', 'MANAGED', 'MANAGED_SHALLOW_CLONE', 'EXTERNAL_SHALLOW_CLONE'), 'table', lower(table_type)) AS table_type,
+    lower(data_source_format) AS file_format,
+    table_schema,
+    table_owner,
+    table_catalog,
+    if(
+    table_type IN (
+        'EXTERNAL',
+        'MANAGED',
+        'MANAGED_SHALLOW_CLONE',
+        'EXTERNAL_SHALLOW_CLONE'
+    ),
+    lower(table_type),
+    NULL
+    ) AS databricks_table_type
+FROM `system`.`information_schema`.`tables`
+WHERE table_catalog = 'retailflow_dev'
+    AND table_schema = 'analytics_marts'
+04:35:57.104507 [debug]: drop(query_span_guard) (span exit/export) took 22.7µs
+04:35:57.107587 [debug]: Downloaded [  1.78s] `retailflow_dev`.`analytics_marts`
+04:35:57.107870 [info ]:   Finished [  3.71s] downloading referenced relations (1 items)
+04:35:57.109232 [info ]: Started building task graph
+04:35:57.109608 [info ]: Finished building task graph [  0.00s]
+04:35:57.118497 [info ]: Started rendering (22 nodes)
+04:35:57.118533 [info ]: Started snapshot analytics_snapshots.products_snapshot
+04:35:57.118544 [debug]: Started rendering snapshot analytics_snapshots.products_snapshot
+04:35:57.118570 [info ]: Started snapshot analytics_snapshots.customers_snapshot
+04:35:57.118577 [debug]: Started rendering snapshot analytics_snapshots.customers_snapshot
+04:35:57.118589 [info ]: Started model analytics_marts.fct_returns
+04:35:57.118595 [debug]: Started rendering model analytics_marts.fct_returns
+04:35:57.118606 [info ]: Started model analytics_intermediate.int_order_returns_enriched
+04:35:57.118614 [debug]: Started rendering model analytics_intermediate.int_order_returns_enriched
+04:35:57.118623 [info ]: Started model analytics_staging.stg_returns
+04:35:57.118628 [debug]: Started rendering model analytics_staging.stg_returns
+04:35:57.118636 [info ]: Started model analytics_marts.fct_orders
+04:35:57.118641 [debug]: Started rendering model analytics_marts.fct_orders
+04:35:57.118650 [info ]: Started model analytics_intermediate.int_orders_enriched
+04:35:57.118655 [debug]: Started rendering model analytics_intermediate.int_orders_enriched
+04:35:57.118664 [info ]: Started model analytics_staging.stg_shipments
+04:35:57.118670 [debug]: Started rendering model analytics_staging.stg_shipments
+04:35:57.118682 [info ]: Started model analytics_staging.stg_payments
+04:35:57.118687 [debug]: Started rendering model analytics_staging.stg_payments
+04:35:57.118697 [info ]: Started model analytics_marts.fct_order_items
+04:35:57.118705 [debug]: Started rendering model analytics_marts.fct_order_items
+04:35:57.118721 [info ]: Started model analytics_intermediate.int_order_items_enriched
+04:35:57.118730 [debug]: Started rendering model analytics_intermediate.int_order_items_enriched
+04:35:57.118745 [info ]: Started model analytics_staging.stg_order_items
+04:35:57.118752 [debug]: Started rendering model analytics_staging.stg_order_items
+04:35:57.118765 [info ]: Started model analytics_marts.fct_marketing_campaigns
+04:35:57.118773 [debug]: Started rendering model analytics_marts.fct_marketing_campaigns
+04:35:57.118787 [info ]: Started model analytics_staging.stg_marketing_campaigns
+04:35:57.118793 [debug]: Started rendering model analytics_staging.stg_marketing_campaigns
+04:35:57.118802 [info ]: Started model analytics_marts.fct_customer_reviews
+04:35:57.118810 [debug]: Started rendering model analytics_marts.fct_customer_reviews
+04:35:57.118823 [info ]: Started model analytics_intermediate.int_customer_reviews_enriched
+04:35:57.118855 [debug]: Started rendering model analytics_intermediate.int_customer_reviews_enriched
+04:35:57.118880 [info ]: Started model analytics_staging.stg_orders
+04:35:57.118889 [debug]: Started rendering model analytics_staging.stg_orders
+04:35:57.118902 [info ]: Started model analytics_staging.stg_customer_reviews
+04:35:57.118911 [debug]: Started rendering model analytics_staging.stg_customer_reviews
+04:35:57.118927 [info ]: Started model analytics_marts.dim_products
+04:35:57.118936 [debug]: Started rendering model analytics_marts.dim_products
+04:35:57.118952 [info ]: Started model analytics_staging.stg_products
+04:35:57.118962 [debug]: Started rendering model analytics_staging.stg_products
+04:35:57.118976 [info ]: Started model analytics_marts.dim_customers
+04:35:57.118983 [debug]: Started rendering model analytics_marts.dim_customers
+04:35:57.118997 [info ]: Started model analytics_staging.stg_customers
+04:35:57.119011 [debug]: Started rendering model analytics_staging.stg_customers
+04:35:57.120406 [debug]: Compiled SQL for node snapshot.analytics.products_snapshot at target\.lsp\compiled\analytics\snapshots\products_snapshot.yml\products_snapshot.sql
+04:35:57.120505 [debug]: Finished rendering [  0.00s] snapshot analytics_snapshots.products_snapshot [success]
+04:35:57.120570 [info ]: Started analyzing (13 nodes)
+04:35:57.120583 [debug]: Started analyzing snapshot analytics_snapshots.products_snapshot
+04:35:57.120927 [debug]: Finished analyzing [  0.00s] snapshot analytics_snapshots.products_snapshot [success]
+04:35:57.120964 [info ]:  Succeeded snapshot analytics_snapshots.products_snapshot (snapshot) [1 of 22 in 0.00s]
+04:35:57.121811 [debug]: Compiled SQL for node snapshot.analytics.customers_snapshot at target\.lsp\compiled\analytics\snapshots\customers_snapshot.yml\customers_snapshot.sql
+04:35:57.122056 [debug]: Finished rendering [  0.00s] snapshot analytics_snapshots.customers_snapshot [success]
+04:35:57.122127 [debug]: Started analyzing snapshot analytics_snapshots.customers_snapshot
+04:35:57.122135 [debug]: Compiled SQL for node model.analytics.fct_marketing_campaigns at target\.lsp\compiled\analytics\models\marts\fct_marketing_campaigns.sql
+04:35:57.122299 [debug]: Finished rendering [  0.00s] model analytics_marts.fct_marketing_campaigns [success]
+04:35:57.122346 [debug]: Compiled SQL for node model.analytics.stg_products at target\.lsp\compiled\analytics\models\staging\stg_products.sql
+04:35:57.122381 [debug]: Started analyzing model analytics_marts.fct_marketing_campaigns
+04:35:57.122421 [debug]: Finished analyzing [  0.00s] snapshot analytics_snapshots.customers_snapshot [success]
+04:35:57.122439 [info ]:  Succeeded snapshot analytics_snapshots.customers_snapshot (snapshot) [2 of 22 in 0.00s]
+04:35:57.122474 [debug]: Finished rendering [  0.00s] model analytics_staging.stg_products [success]
+04:35:57.122506 [debug]: Started analyzing model analytics_staging.stg_products
+04:35:57.122840 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_products [success]
+04:35:57.122876 [info ]:  Succeeded model analytics_staging.stg_products (table) [20 of 22 in 0.00s]
+04:35:57.124231 [debug]: Compiled SQL for node model.analytics.dim_customers at target\.lsp\compiled\analytics\models\marts\dim_customers.sql
+04:35:57.124409 [debug]: Compiled SQL for node model.analytics.stg_customers at target\.lsp\compiled\analytics\models\staging\stg_customers.sql
+04:35:57.125319 [debug]: Finished rendering [  0.01s] model analytics_marts.dim_customers [success]
+04:35:57.125383 [debug]: Started analyzing model analytics_marts.dim_customers
+04:35:57.125594 [debug]: Finished rendering [  0.01s] model analytics_staging.stg_customers [success]
+04:35:57.125634 [debug]: Started analyzing model analytics_staging.stg_customers
+04:35:57.126316 [debug]: Compiled SQL for node model.analytics.fct_returns at target\.lsp\compiled\analytics\models\marts\fct_returns.sql
+04:35:57.126692 [debug]: Compiled SQL for node model.analytics.stg_order_items at target\.lsp\compiled\analytics\models\staging\stg_order_items.sql
+04:35:57.127402 [debug]: Finished rendering [  0.01s] model analytics_marts.fct_returns [success]
+04:35:57.127433 [info ]:  Succeeded model analytics_marts.fct_returns (incremental) [3 of 22 in 0.01s]
+04:35:57.127671 [debug]: Compiled SQL for node model.analytics.stg_orders at target\.lsp\compiled\analytics\models\staging\stg_orders.sql
+04:35:57.128055 [debug]: Finished rendering [  0.01s] model analytics_staging.stg_order_items [success]
+04:35:57.128114 [debug]: Started analyzing model analytics_staging.stg_order_items
+04:35:57.128152 [debug]: Finished rendering [  0.01s] model analytics_staging.stg_orders [success]
+04:35:57.128170 [info ]:  Succeeded model analytics_staging.stg_orders (view) [17 of 22 in 0.01s]
+04:35:57.128747 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_order_items [success]
+04:35:57.128780 [info ]:  Succeeded model analytics_staging.stg_order_items (table) [12 of 22 in 0.01s]
+04:35:57.129094 [debug]: Compiled SQL for node model.analytics.stg_customer_reviews at target\.lsp\compiled\analytics\models\staging\stg_customer_reviews.sql
+04:35:57.129345 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_customers [success]
+04:35:57.129376 [info ]:  Succeeded model analytics_staging.stg_customers (table) [22 of 22 in 0.01s]
+04:35:57.129505 [debug]: Compiled SQL for node model.analytics.fct_customer_reviews at target\.lsp\compiled\analytics\models\marts\fct_customer_reviews.sql
+04:35:57.129518 [debug]: Compiled SQL for node model.analytics.stg_shipments at target\.lsp\compiled\analytics\models\staging\stg_shipments.sql
+04:35:57.130334 [debug]: Started analyzing model analytics_staging.stg_customer_reviews
+04:35:57.130465 [debug]: Finished rendering [  0.01s] model analytics_staging.stg_customer_reviews [success]
+04:35:57.131000 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_customer_reviews [success]
+04:35:57.131027 [info ]:  Succeeded model analytics_staging.stg_customer_reviews (table) [18 of 22 in 0.01s]
+04:35:57.131065 [debug]: Finished rendering [  0.01s] model analytics_staging.stg_shipments [success]
+04:35:57.131095 [debug]: Started analyzing model analytics_staging.stg_shipments
+04:35:57.131119 [debug]: Finished rendering [  0.01s] model analytics_marts.fct_customer_reviews [success]
+04:35:57.131130 [info ]:  Succeeded model analytics_marts.fct_customer_reviews (incremental) [15 of 22 in 0.01s]
+04:35:57.132414 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_shipments [success]
+04:35:57.132454 [info ]:  Succeeded model analytics_staging.stg_shipments (table) [8 of 22 in 0.01s]
+04:35:57.132601 [debug]: Compiled SQL for node model.analytics.int_order_returns_enriched at target\.lsp\compiled\analytics\models\intermediate\int_order_returns_enriched.sql
+04:35:57.132702 [debug]: Finished analyzing [  0.01s] model analytics_marts.dim_customers [success]
+04:35:57.132728 [info ]:  Succeeded model analytics_marts.dim_customers (table) [21 of 22 in 0.01s]
+04:35:57.132792 [debug]: Finished rendering [  0.01s] model analytics_intermediate.int_order_returns_enriched [success]
+04:35:57.132808 [info ]:  Succeeded model analytics_intermediate.int_order_returns_enriched (table) [4 of 22 in 0.01s]
+04:35:57.133305 [debug]: Compiled SQL for node model.analytics.fct_orders at target\.lsp\compiled\analytics\models\marts\fct_orders.sql
+04:35:57.133691 [debug]: Finished rendering [  0.02s] model analytics_marts.fct_orders [success]
+04:35:57.133711 [debug]: Compiled SQL for node model.analytics.stg_returns at target\.lsp\compiled\analytics\models\staging\stg_returns.sql
+04:35:57.133731 [info ]:  Succeeded model analytics_marts.fct_orders (incremental) [6 of 22 in 0.01s]
+04:35:57.133884 [debug]: Compiled SQL for node model.analytics.fct_order_items at target\.lsp\compiled\analytics\models\marts\fct_order_items.sql
+04:35:57.133946 [debug]: Finished rendering [  0.02s] model analytics_staging.stg_returns [success]
+04:35:57.134023 [debug]: Started analyzing model analytics_staging.stg_returns
+04:35:57.134239 [debug]: Finished rendering [  0.02s] model analytics_marts.fct_order_items [success]
+04:35:57.134272 [info ]:  Succeeded model analytics_marts.fct_order_items (incremental) [10 of 22 in 0.01s]
+04:35:57.135020 [debug]: Compiled SQL for node model.analytics.stg_payments at target\.lsp\compiled\analytics\models\staging\stg_payments.sql
+04:35:57.135430 [debug]: Finished rendering [  0.02s] model analytics_staging.stg_payments [success]
+04:35:57.135480 [debug]: Started analyzing model analytics_staging.stg_payments
+04:35:57.135508 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_returns [success]
+04:35:57.135521 [info ]:  Succeeded model analytics_staging.stg_returns (table) [5 of 22 in 0.02s]
+04:35:57.136036 [debug]: Compiled SQL for node model.analytics.int_orders_enriched at target\.lsp\compiled\analytics\models\intermediate\int_orders_enriched.sql
+04:35:57.136434 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_payments [success]
+04:35:57.136464 [info ]:  Succeeded model analytics_staging.stg_payments (table) [9 of 22 in 0.02s]
+04:35:57.136507 [debug]: Finished rendering [  0.02s] model analytics_intermediate.int_orders_enriched [success]
+04:35:57.136518 [info ]:  Succeeded model analytics_intermediate.int_orders_enriched (table) [7 of 22 in 0.02s]
+04:35:57.136838 [debug]: Compiled SQL for node model.analytics.int_customer_reviews_enriched at target\.lsp\compiled\analytics\models\intermediate\int_customer_reviews_enriched.sql
+04:35:57.137037 [debug]: Finished rendering [  0.02s] model analytics_intermediate.int_customer_reviews_enriched [success]
+04:35:57.137068 [info ]:  Succeeded model analytics_intermediate.int_customer_reviews_enriched (table) [16 of 22 in 0.02s]
+04:35:57.137685 [debug]: Compiled SQL for node model.analytics.stg_marketing_campaigns at target\.lsp\compiled\analytics\models\staging\stg_marketing_campaigns.sql
+04:35:57.137698 [debug]: Compiled SQL for node model.analytics.int_order_items_enriched at target\.lsp\compiled\analytics\models\intermediate\int_order_items_enriched.sql
+04:35:57.137933 [debug]: Finished rendering [  0.02s] model analytics_staging.stg_marketing_campaigns [success]
+04:35:57.137976 [debug]: Started analyzing model analytics_staging.stg_marketing_campaigns
+04:35:57.138015 [debug]: Finished rendering [  0.02s] model analytics_intermediate.int_order_items_enriched [success]
+04:35:57.138036 [info ]:  Succeeded model analytics_intermediate.int_order_items_enriched (table) [11 of 22 in 0.02s]
+04:35:57.138701 [debug]: Compiled SQL for node model.analytics.dim_products at target\.lsp\compiled\analytics\models\marts\dim_products.sql
+04:35:57.138899 [debug]: Finished rendering [  0.02s] model analytics_marts.dim_products [success]
+04:35:57.138928 [info ]: Finished rendering [  0.02s] (22 nodes, 0 skipped, 0 errors)
+04:35:57.138953 [debug]: Started analyzing model analytics_marts.dim_products
+04:35:57.139758 [debug]: Finished analyzing [  0.00s] model analytics_staging.stg_marketing_campaigns [success]
+04:35:57.139791 [info ]:  Succeeded model analytics_staging.stg_marketing_campaigns (table) [14 of 22 in 0.02s]
+04:35:57.141607 [debug]: Finished analyzing [  0.02s] model analytics_marts.fct_marketing_campaigns [success]
+04:35:57.141649 [info ]:  Succeeded model analytics_marts.fct_marketing_campaigns (table) [13 of 22 in 0.02s]
+04:35:57.141739 [debug]: Finished analyzing [  0.00s] model analytics_marts.dim_products [success]
+04:35:57.141762 [info ]: Finished analyzing [  0.02s] (13 nodes, 0 skipped, 0 errors)
+04:35:57.141772 [info ]:  Succeeded model analytics_marts.dim_products (table) [19 of 22 in 0.02s]
+04:35:57.149138 [info ]: Started scheduling
+04:35:57.149232 [info ]: Finished scheduling [  0.00s]
+04:35:57.149322 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [3.8s]
+Processed: 20 models | 2 snapshots
+Summary: 22 total | 22 success
+04:35:57.150055 [info ]: Cached model count updated: 20 models (accurate)
+04:37:35.902304 [debug]: Ignoring unsupported LSP notification
