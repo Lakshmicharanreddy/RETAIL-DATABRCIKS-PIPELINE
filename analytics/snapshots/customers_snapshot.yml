@@ -1,0 +1,14 @@
+snapshots:
+  - name: customers_snapshot
+    description: >
+      Historical snapshot of customer profiles using customer_updated_at
+      to detect changes. Preserves previous customer profile versions
+      for historical customer segmentation and behavioural analysis.
+
+    relation: ref('stg_customers')
+
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: timestamp
+      updated_at: customer_updated_at

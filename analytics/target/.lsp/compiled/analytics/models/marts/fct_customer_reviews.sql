@@ -36,3 +36,5 @@ SELECT
     rating
 
 FROM reviews_enriched
+
+

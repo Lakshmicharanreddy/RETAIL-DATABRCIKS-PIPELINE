@@ -88,12 +88,6 @@ models:
       - name: payment_method
         description: Payment method used for the order transaction.
 
-      - name: payment_status
-        description: >
-          Status of the payment transaction (Success, Refunded, Failed, Not Charged, Pending).
-          Always evaluate alongside net_payment_collected when analyzing cash collection.
-        data_tests:
-          - not_null
 
       - name: delivery_status
         description: Delivery status of the shipment.

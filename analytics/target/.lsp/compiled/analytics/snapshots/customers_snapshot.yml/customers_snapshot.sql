@@ -1,0 +1,1 @@
+select * from `retailflow_dev`.`analytics_staging`.`stg_customers`

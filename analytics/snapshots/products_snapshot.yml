@@ -1,0 +1,15 @@
+
+snapshots:
+  - name: products_snapshot
+    description: >
+      Historical snapshot of product information using product_updated_at
+      to track changes in product attributes such as price, cost, category,
+      brand, and inventory.
+
+    relation: ref('stg_products')
+
+    config:
+      schema: snapshots
+      unique_key: product_id
+      strategy: timestamp
+      updated_at: product_updated_at
