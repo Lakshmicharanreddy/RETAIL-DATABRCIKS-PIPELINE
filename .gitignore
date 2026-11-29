@@ -1,22 +1,26 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
 
-# dbt
-target/
-logs/
-dbt_packages/
+# dbt generated files
+**/target/
+**/logs/
+**/dbt_packages/
+**/dbt_internal_packages/
 
-# Credentials
+# Environment variables and credentials
 .env
 .env.*
+!.env.example
 *.pem
-
-# Local dbt credentials
 profiles.yml
 
 # IDE
 .vscode/
 .idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
